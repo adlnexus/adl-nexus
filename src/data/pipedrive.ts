@@ -1,6 +1,8 @@
 import spanishPipedrive from './pipedrive-es.json';
 
 export const pipedriveTrialHref = 'https://app.pipedrive.com/affiliate/pdp-psh-andjelka-danilo?utm_source=PartnerScaleHub+Kft.&utm_medium=partners_program&utm_content=copy_text&utm_term=pdp-psh-andjelka-danilo';
+/** Pipedrive web form shown in a dialog when any free-trial button is clicked. */
+export const pipedriveTrialFormUrl = 'https://webforms.pipedrive.com/f/cky4R7sU7I19M1DvCUJJGEJCiIsPzZvDINDCleWo2ZoPlOO3vxl2XsVAPez2znCDRx';
 
 type ContentItem = { title: string; text: string };
 type FeatureItem = { title: string; text: string };

@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import PipedriveNav from '../components/PipedriveNav.astro';
 import PipedriveFooter from '../components/PipedriveFooter.astro';
+import PipedriveTrialDialog from '../components/PipedriveTrialDialog.astro';
 import Footer from '../components/Footer.astro';
 import HomeRibbons from '../components/HomeRibbons.astro';
 import { equivalentLocaleRoute, localeCodes, socialMetadata, type SiteLocale } from '../data/localization';
@@ -38,7 +39,7 @@ const canonicalPath = Astro.url.pathname === '/' ? '/' : `${Astro.url.pathname.r
 const canonicalUrl = new URL(canonicalPath, site);
 const socialImageUrl = new URL('/og.png', site);
 const sitemapUrl = new URL('/sitemap-index.xml', site);
-const englishPlaybook = /^\/solutions\/pipedrive\/(?:knowledge-base\/[^/]+|workshop)\/$/.test(canonicalPath);
+const englishPlaybook = /^\/solutions\/pipedrive\/(?:knowledge-base\/[^/]+|workshop|start-trial)\/$/.test(canonicalPath);
 const pageLocales = englishPlaybook ? ['en'] as const : /^\/(?:sr\/)?solutions\/pipedrive\/(?:pricing|implementation|knowledge-base)\/$/.test(canonicalPath) ? localeCodes.filter(locale => locale !== 'es') : localeCodes;
 const alternateFor = (locale: SiteLocale) => new URL(equivalentLocaleRoute(canonicalPath, locale), site);
 const social = socialMetadata[lang];
@@ -117,6 +118,7 @@ const structuredData = canonicalPath === '/' && lang === 'en' ? JSON.stringify([
     {footerVariant === 'pipedrive' ? <PipedriveNav lang={lang} /> : <Header dark={darkHeader} lang={lang} brandVariant={brandVariant} homepage={homepage} notFound={notFound} />}
     <main><slot /></main>
     {footerVariant === 'pipedrive' ? <PipedriveFooter lang={lang} /> : <Footer lang={lang} variant={footerVariant} />}
+    {footerVariant === 'pipedrive' && <PipedriveTrialDialog lang={lang} />}
     {ribbonVariant && <HomeRibbons variant={ribbonVariant} />}
   </body>
 </html>

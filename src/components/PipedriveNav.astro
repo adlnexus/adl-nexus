@@ -17,7 +17,7 @@ const links = [
  { label:copy.workshop+copy.en,href:'/solutions/pipedrive/workshop/',language:'en' },
  ...([['implementation',copy.implementation],['pricing',copy.pricing],['knowledge-base',copy.resources]] as const).map(([slug,label])=>({label:label+(lang==='es'?copy.en:''),href:routeFor(local,`/solutions/pipedrive/${slug}`),language:local})),
 ];
-const englishOnly = /^\/solutions\/pipedrive\/(?:knowledge-base\/[^/]+|workshop)\/$/.test(path);
+const englishOnly = /^\/solutions\/pipedrive\/(?:knowledge-base\/[^/]+|workshop|start-trial)\/$/.test(path);
 const languages: SiteLocale[] = englishOnly ? ['en'] : path===landing ? ['en','sr','es'] : ['en','sr'];
 const contact = `${routeFor(lang,'/contact')}?solution=pipedrive#start-a-conversation`;
 ---

@@ -272,7 +272,7 @@
         {
           "kind": "cta",
           "label": "Try it free for 30 days",
-          "href": "/contact/?solution=pipedrive#contact-form"
+          "href": "trial"
         },
         {
           "kind": "html",

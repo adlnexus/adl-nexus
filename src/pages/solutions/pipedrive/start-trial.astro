@@ -1,0 +1,41 @@
+---
+// Pipedrive web form redirect target: shown after a visitor submits the trial
+// form, then sends them to the partner link to create their Pipedrive account.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { pipedriveDetailedCopy, pipedriveTrialHref } from '../../../data/pipedrive';
+---
+<BaseLayout lang="en" title="You're almost there — Pipedrive free trial | ADL Nexus" description="One more step: enter your email address on the Pipedrive website to start your 30-day free trial of Pipedrive CRM." robots="noindex, follow" brandVariant="green" footerVariant="pipedrive">
+  <script is:inline>
+    // If Pipedrive loads this page inside the form's frame, show it in the full tab instead.
+    if (window.top !== window.self) { try { window.top.location.href = window.location.href; } catch {} }
+  </script>
+  <section class="pd-thanks">
+    <div class="container">
+      <div class="pd-thanks__card">
+        <p class="pd-thanks__badge" aria-hidden="true">✓</p>
+        <h1>You're almost there!</h1>
+        <p class="pd-thanks__lead">Just one more step, and your system will be up and running!</p>
+        <p>Thank you for signing up for the <strong>30-day free trial of Pipedrive CRM</strong> through Sales and Workflow!</p>
+        <p><strong>All you need to do now is enter your email address</strong> on the Pipedrive website, and you're ready to go!</p>
+        <hr />
+        <a class="button pd-trial-cta pd-thanks__cta" href={pipedriveTrialHref} target="_top" rel="sponsored noopener" data-trial-direct>{pipedriveDetailedCopy.en.hero.trial}</a>
+        <p class="pd-thanks__note"><span aria-hidden="true">✉️</span> We've also sent the activation link to your email address. If you'd prefer to continue later, you can start your Pipedrive free trial directly from that email.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pd-thanks { padding: clamp(3rem, 8vw, 6.5rem) 0; background: #faf8f1; color: #192435; --focus-color: #1f5b49; }
+  .pd-thanks__card { max-width: 680px; margin: 0 auto; padding: clamp(1.75rem, 5vw, 3.25rem); border: 1px solid rgba(31, 91, 73, .14); border-radius: 1.5rem; background: var(--white); box-shadow: 0 24px 60px rgba(26, 23, 27, .08); text-align: center; }
+  .pd-thanks__badge { display: grid; width: 3.5rem; height: 3.5rem; margin: 0 auto 1.25rem; place-items: center; border-radius: 50%; background: #1f5b49; color: var(--white); font-size: 1.6rem; font-weight: 800; }
+  .pd-thanks h1 { margin: 0 0 .75rem; color: #1f5b49; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; line-height: 1.05; }
+  .pd-thanks p { margin: 0 auto 1rem; max-width: 52ch; font-size: 1.05rem; line-height: 1.6; }
+  .pd-thanks .pd-thanks__lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); font-weight: 600; }
+  .pd-thanks hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--line); }
+  /* Same treatment as the trial button in the Pipedrive home page hero. */
+  .pd-thanks .pd-thanks__cta { min-height: 58px; border: 0; border-radius: 999px; padding: 14px 25px; font-size: clamp(1.2rem, 1.4vw, 1.4rem); font-weight: 750; letter-spacing: -.02em; text-transform: none; white-space: normal; text-align: center; }
+  .pd-thanks .pd-thanks__note { margin: 1.5rem auto 0; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 760px) { .pd-thanks .pd-thanks__cta { min-height: 54px; font-size: 1.05rem; } }
+  @media (max-width: 480px) { .pd-thanks .pd-thanks__cta { width: 100%; } }
+</style>

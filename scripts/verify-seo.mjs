@@ -45,7 +45,7 @@ for (const slug of playbookSlugs) {
   if (!knownRoutes.has(`/solutions/pipedrive/knowledge-base/${slug}/`)) errors.push(`Missing industry playbook: ${slug}`);
 }
 
-if (htmlFiles.length !== 44) errors.push(`Expected 43 content pages and one 404 page, found ${htmlFiles.length}.`);
+if (htmlFiles.length !== 45) errors.push(`Expected 44 content pages and one 404 page, found ${htmlFiles.length}.`);
 if (!existsSync(join(outputDirectory, '404.html'))) errors.push('Missing static 404.html.');
 if (existsSync(join(outputDirectory, 'de')) || existsSync(join(outputDirectory, 'ru'))) errors.push('Removed locale output still exists.');
 
@@ -63,7 +63,7 @@ for (const file of htmlFiles) {
   const robots = metas.find((tag) => tag.name === 'robots')?.content;
   const ogUrl = metas.find((tag) => tag.property === 'og:url')?.content;
   const ogImage = metas.find((tag) => tag.property === 'og:image')?.content;
-  const insightRoute = /^\/(?:sr\/|es\/)?insights\/$/.test(route);
+  const insightRoute = /^\/(?:sr\/|es\/)?insights\/$/.test(route) || route === "/solutions/pipedrive/start-trial/";
   const expectedCanonical = `${productionOrigin}${route}`;
 
   if (!/<title>[^<]+<\/title>/i.test(html)) addError(route, 'missing a non-empty title');
@@ -76,7 +76,7 @@ for (const file of htmlFiles) {
   if (!metas.some((tag) => tag.name === 'twitter:title' && tag.content)) addError(route, 'missing Twitter title');
   if (!metas.some((tag) => tag.name === 'twitter:description' && tag.content)) addError(route, 'missing Twitter description');
   if (!tags(html, 'link').some((tag) => tag.rel === 'icon' && tag.href === '/favicon.svg')) addError(route, 'missing primary favicon declaration');
-  const pageLocales = /^\/solutions\/pipedrive\/(?:knowledge-base\/[^/]+|workshop)\/$/.test(route) ? ['en'] : /^\/(?:sr\/)?solutions\/pipedrive\/(pricing|implementation|knowledge-base)\/$/.test(route) ? ['en', 'sr'] : localeCodes;
+  const pageLocales = /^\/solutions\/pipedrive\/(?:knowledge-base\/[^/]+|workshop|start-trial)\/$/.test(route) ? ['en'] : /^\/(?:sr\/)?solutions\/pipedrive\/(pricing|implementation|knowledge-base)\/$/.test(route) ? ['en', 'sr'] : localeCodes;
   if (alternates.length !== pageLocales.length + 1) addError(route, `expected ${pageLocales.length + 1} language alternatives, found ${alternates.length}`);
   if (alternates.some(tag => tag.hreflang !== 'x-default' && !pageLocales.includes(tag.hreflang))) addError(route, 'removed language alternative');
   for (const alternate of alternates) {
@@ -135,4 +135,4 @@ if (errors.length) {
   throw new Error(`SEO verification failed:\n- ${errors.join('\n- ')}`);
 }
 
-console.log(`SEO verification passed for 43 content pages, one 404 page and 40 sitemap entries.`);
+console.log(`SEO verification passed for 44 content pages, one 404 page and 40 sitemap entries.`);
