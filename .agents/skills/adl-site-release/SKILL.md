@@ -21,14 +21,14 @@ A discussion defining future commands, a documentation task, or a hypothetical e
 
 ## Prepare the actual version
 
-1. Inspect status, staged and unstaged diff, untracked files, current branch, remote and upstream. For publication, refresh remote information and inspect incoming/outgoing commits. The recorded target is `origin/master`; stop to resolve an unexpected destination rather than guessing or changing branch configuration.
+1. Inspect status, staged and unstaged diff, untracked files, current branch, remote and upstream. For publication, refresh remote information and inspect incoming/outgoing commits. The recorded target is `origin/main`; stop to resolve an unexpected destination rather than guessing or changing branch configuration.
 2. Include all intended site changes, including needed assets and documentation. Preserve unrelated work. Exclude secrets, env files, generated `dist/`, `.astro/`, dependencies and temporary QA files. Stage named paths or relevant hunks and review the staged diff; never blindly stage the whole directory.
 3. Follow maintainer checks: build/SEO with `npm run verify`, plus desktop/phone preview and affected interactions for visual changes. Reuse passing checks only when they cover the exact current source; after fixes rerun affected checks. Show a concise change summary and preview when applicable without adding an unnecessary approval gate.
 4. Commit with a focused Conventional Commit message. Verify the intended changes are captured and report any deliberately excluded work. If there are no changes, say so; do not create an empty commit.
 
 ## Publish
 
-After preparing the version, push normally to the verified upstream (`git push origin master` for the recorded configuration). No force push, history rewriting, DNS changes, new service setup or manual Cloudflare deployment is implied.
+After preparing the version, push normally to the verified upstream (`git push origin main` for the recorded configuration). No force push, history rewriting, DNS changes, new service setup or manual Cloudflare deployment is implied.
 
 Confirm the remote SHA equals the intended local SHA. Inspect the Cloudflare check for that exact SHA when access permits, then check the recorded public target and affected routes when its URL is known. Never substitute `adlnexus.com` for an unknown Worker URL or claim that a successful push proves the public page is current. A missing status/API permission does not undo a successful push: report the precise unverified stage.
 

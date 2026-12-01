@@ -7,7 +7,7 @@ Owner confirmation, 14 October 2026: a normal GitHub push triggers automatic pub
 | Item | Recorded value |
 | --- | --- |
 | Repository | `https://github.com/technosapiens/adl-nexus.git` (private) |
-| Production branch / upstream | `master` / `origin/master` |
+| Production branch / upstream | `main` / `origin/main` |
 | Existing integration | Cloudflare Workers Builds, script `adl-nexus` |
 | Local checks | `npm run verify` (build + SEO) |
 | Static output | `dist/` (never commit) |
