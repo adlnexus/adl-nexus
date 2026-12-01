@@ -1,0 +1,83 @@
+---
+// Business Brunch thank-you page: Pipedrive's "Sales Leaders Brunch – registration" web form
+// redirects here after a visitor applies. Give Pipedrive the English URL
+// (https://adlnexus.com/solutions/pipedrive/business-brunch/thank-you/); visitors who applied from the
+// Serbian brunch page are forwarded to the Serbian route, which renders this page with lang="sr".
+// The Meta "Lead" event fires here, once per session and only after marketing-cookie consent.
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { contactEmails } from '../../../../data/contact';
+import { routeFor } from '../../../../data/localization';
+
+interface Props { lang?: 'en' | 'sr' }
+const { lang = 'en' } = Astro.props;
+const copy = {
+  en: {
+    title: 'Thank you for applying — Business Brunch | ADL Nexus',
+    description: 'We have received your application for the Business Brunch for sales leaders and will confirm your place by email.',
+    h1: 'Thank you for applying!',
+    lead: 'We’ve received your application for the Business Brunch for sales leaders.',
+    text: 'We review every application personally and will confirm your place by email within one working day.',
+    contact: 'Questions in the meantime? Write to us at',
+    back: 'Back to the brunch page',
+  },
+  sr: {
+    title: 'Hvala na prijavi — Business Brunch | ADL Nexus',
+    description: 'Primili smo tvoju prijavu za Business Brunch za prodajne lidere i mesto ćemo ti potvrditi mejlom.',
+    h1: 'Hvala na prijavi!',
+    lead: 'Primili smo tvoju prijavu za Business Brunch za prodajne lidere.',
+    text: 'Svaku prijavu pregledamo lično, a mesto ti potvrđujemo mejlom u roku od jednog radnog dana.',
+    contact: 'Imaš pitanje u međuvremenu? Piši nam na',
+    back: 'Nazad na stranicu brunch-a',
+  },
+}[lang];
+const thanks = { en: routeFor('en', '/solutions/pipedrive/business-brunch/thank-you'), sr: routeFor('sr', '/solutions/pipedrive/business-brunch/thank-you') };
+---
+<BaseLayout lang={lang} title={copy.title} description={copy.description} robots="noindex, follow" brandVariant="green" footerVariant="pipedrive">
+  <script is:inline slot="head" define:vars={{ thanks }}>
+    // Runs before the Meta Pixel. Pipedrive may load this page inside the form's frame: show it in the
+    // whole tab instead, in the language of the brunch page the visitor applied from.
+    (() => {
+      const framed = window.top !== window.self;
+      let from = '';
+      try { from = framed ? window.top.location.pathname : new URL(document.referrer).pathname; } catch {}
+      const target = from.startsWith('/sr/') ? thanks.sr : location.pathname;
+      if (!framed && target === location.pathname) return;
+      document.documentElement.setAttribute('data-redirecting', '');
+      try { (framed ? window.top : window).location.replace(target); } catch {}
+    })();
+  </script>
+  <script is:inline>
+    // Meta Lead event for the Sales Leaders Brunch campaign. Keep 'Sales Leaders Brunch' exactly as written.
+    window.adlConsent?.whenMarketingAllowed(() => {
+      if (!sessionStorage.getItem('slb_lead_sent')) {
+        fbq('track', 'Lead', {content_name: 'Sales Leaders Brunch'});
+        sessionStorage.setItem('slb_lead_sent', '1');
+      }
+    });
+  </script>
+  <section class="brunch-thanks">
+    <div class="container">
+      <div class="brunch-thanks__card">
+        <p class="brunch-thanks__badge" aria-hidden="true">✓</p>
+        <h1>{copy.h1}</h1>
+        <p class="brunch-thanks__lead">{copy.lead}</p>
+        <p>{copy.text}</p>
+        <a class="button brunch-thanks__cta" href={routeFor(lang, '/solutions/pipedrive/business-brunch')}>{copy.back}</a>
+        <p class="brunch-thanks__note">{copy.contact} <a href={`mailto:${contactEmails[0]}`}>{contactEmails[0]}</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brunch-thanks { padding: clamp(3rem, 8vw, 6.5rem) 0; background: #f7f4ef; color: #1a171b; --focus-color: #1f5b49; }
+  .brunch-thanks__card { max-width: 680px; margin: 0 auto; padding: clamp(1.75rem, 5vw, 3.25rem); border: 1px solid rgba(31, 91, 73, .14); border-radius: 1.5rem; background: var(--white); box-shadow: 0 24px 60px rgba(26, 23, 27, .08); text-align: center; }
+  .brunch-thanks__badge { display: grid; width: 3.5rem; height: 3.5rem; margin: 0 auto 1.25rem; place-items: center; border-radius: 50%; background: #1f5b49; color: var(--white); font-size: 1.6rem; font-weight: 800; }
+  .brunch-thanks h1 { margin: 0 0 .75rem; color: #073d32; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.03em; line-height: 1.05; }
+  .brunch-thanks p { margin: 0 auto 1rem; max-width: 52ch; font-size: 1.05rem; line-height: 1.6; }
+  .brunch-thanks .brunch-thanks__lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); font-weight: 600; }
+  .brunch-thanks .brunch-thanks__cta { margin-top: 1rem; border: 0; border-radius: 14px; background: #1f5b49; color: var(--white); text-transform: none; white-space: normal; }
+  .brunch-thanks .brunch-thanks__cta:hover { background: #073d32; }
+  .brunch-thanks .brunch-thanks__note { margin: 1.75rem auto 0; color: var(--muted); font-size: .95rem; }
+  .brunch-thanks__note a { color: #1f5b49; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+</style>

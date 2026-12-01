@@ -50,7 +50,7 @@ src/
 
 ## Routing
 
-Each file under `src/pages/` creates a URL. English routes are concrete `.astro` files. `src/pages/[lang]/[...slug].astro` renders Serbian and Spanish routes through the same page components. German and Russian routes have been removed. Dedicated Pipedrive pricing/article/implementation routes are EN/SR; industry guides and workshop are EN only, labelled EN from Serbian links. Preserve stable URLs and advertise only existing language alternatives.
+Each file under `src/pages/` creates a URL. English routes are concrete `.astro` files. `src/pages/[lang]/[...slug].astro` renders Serbian and Spanish routes through the same page components. German and Russian routes have been removed. Dedicated Pipedrive pricing/article/implementation routes are EN/SR; industry guides and workshop are EN only, labelled EN from Serbian links. The Business Brunch event page (`/solutions/pipedrive/business-brunch/`) is EN/SR like pricing and implementation; both routes render the one page component with a `lang` prop. Its application form is a Pipedrive web form embed; Pipedrive redirects to the noindex `/solutions/pipedrive/business-brunch/thank-you/` page (EN/SR, excluded from the sitemap), which forwards visitors who came from the Serbian page to `/sr/…/thank-you/` and fires the Meta `Lead` event. Preserve stable URLs and advertise only existing language alternatives.
 
 ## Styling
 

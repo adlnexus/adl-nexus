@@ -1,0 +1,636 @@
+---
+// Business Brunch for sales leaders. English lives here; the Serbian route
+// (src/pages/sr/solutions/pipedrive/business-brunch.astro) renders this page with lang="sr".
+// Text in [square brackets] marks details the owner still has to supply (parking).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import stories from '../../../data/pipedrive-stories.json';
+import { contactEmails } from '../../../data/contact';
+import { routeFor } from '../../../data/localization';
+
+interface Props { lang?: 'en' | 'sr' }
+const { lang = 'en' } = Astro.props;
+
+const time = '10:30–13:30';
+const hosts = { en: 'Anđelka Đukić and Danilo Labović', sr: 'Anđelka Đukić i Danilo Labović' }[lang];
+const venue = { name: 'Moon Sushi bar', street: 'Makedonska 31', city: lang === 'sr' ? 'Beograd' : 'Belgrade' };
+const place = `${venue.name}, ${venue.street}, ${venue.city}`;
+
+// Calculator assumptions (shared with the browser script through data-config).
+const calc = {
+  locale: lang === 'sr' ? 'sr-Latn-RS' : 'en-GB', currency: 'EUR', salespersonMonthlyCost: 1800, managerMonthlyCost: 3200, workHoursPerMonth: 168, compactFrom: 1e7,
+  states: { excel: { admin: 30, repH: 8, repMin: 30, fu: .30 }, crm: { admin: 20, repH: 4, repMin: 20, fu: .50 }, ai: { admin: 10, repH: 2, repMin: 5, fu: .70 } },
+  target: { admin: 5, repH: 1, fu: .90 }, proposalRate: .40, winUplift: .10, hoursPerMeeting: 1.5,
+};
+const eur = (value: number) => new Intl.NumberFormat(calc.locale, { style: 'currency', currency: calc.currency, maximumFractionDigits: 0 }).format(value);
+const rate = {
+  rep: eur(calc.salespersonMonthlyCost), repHour: eur(Math.round(calc.salespersonMonthlyCost / calc.workHoursPerMonth)),
+  mgr: eur(calc.managerMonthlyCost), mgrHour: eur(Math.round(calc.managerMonthlyCost / calc.workHoursPerMonth)), hours: calc.workHoursPerMonth,
+};
+
+const copy = {
+  en: {
+    title: 'Business Brunch for sales leaders — ADL Nexus',
+    description: `A brunch for leaders who run a sales team of at least 3 people: AI in sales, a transparent team and a predictable forecast. 16 December 2026 and 12 January 2027, ${time}, ${venue.name}, ${venue.city}.`,
+    quote: ['“', '”'],
+    hero: {
+      h1: ['More results from the same ', 'sales team'], sub: 'AI in sales.',
+      desc: 'A brunch for leaders who run a sales team of at least 3 people. Using real examples, we show how your team’s work becomes transparent and your forecast predictable.',
+      topicsLabel: 'Topics', topics: ['AI in the sales meeting', 'AI for leaders, on your CRM data', 'Managing salespeople’s time', 'Automatic follow-up', 'Marketing ROI across the whole funnel'],
+      jumpLabel: 'On this page', jump: ['Programme', 'Schedule', 'Calculator', 'FAQ', 'Apply'],
+      cta: 'Apply for the brunch →', note: 'A maximum of 15 leaders per session. We confirm every application personally.',
+    },
+    dates: [
+      { month: 'DEC', day: '16', long: 'Wednesday, 16 December 2026', short: 'Wed, 16 Dec 2026' },
+      { month: 'JAN', day: '12', long: 'Tuesday, 12 January 2027', short: 'Tue, 12 Jan 2027' },
+    ],
+    bothDates: 'Wednesday, 16 December 2026 or Tuesday, 12 January 2027',
+    pains: {
+      eyebrow: 'Sound familiar?', title: 'The answers are in spreadsheets, inboxes and people’s heads',
+      items: [
+        { title: 'The board asks every month. The answer is in Excel and in your salespeople’s heads.', quote: '“How much are we closing next quarter?”', text: 'You spend the afternoon calling round the team, pull it all into a spreadsheet and knock off 30% to be safe.' },
+        { title: '40 proposals sent. Did anyone follow up?', text: 'Your ERP only sees the order. Everything before that lives in salespeople’s inboxes – and half of it is forgotten after two weeks.' },
+        { title: 'Your best salesperson hands in their notice.', text: 'The contacts were on their phone, the negotiations in their head. Within six months, two key clients leave with them.' },
+        { title: 'Your team already uses AI. You just don’t know it.', text: 'A client’s tender documents and your price list end up in a personal ChatGPT account, because the company has no approved tool.' },
+      ],
+      callout: 'AI is only as good as the data you give it. Some of your competitors have been collecting data on calls, meetings and clients for years. Every month you wait widens their lead.',
+    },
+    areas: {
+      eyebrow: 'What we’ll cover', title: '5 areas where modern tools improve team performance straight away',
+      items: [
+        { title: 'A transparent team, a predictable forecast', text: 'Dashboards that update themselves, and an AI assistant you can ask in chat what happened today, who worked on what and what moved forward. You see marketing ROI by channel and by salesperson, from lead to contract.' },
+        { title: 'Managing salespeople’s time', text: 'Salespeople need a fast mobile task tool they actually like using. If they use it, you have data – and the data shows whether their time goes on the right work.' },
+        { title: 'No lead gets lost', text: 'Leads from campaigns, purchased lists and your website go straight into the CRM, with an owner and a next step.' },
+        { title: 'Automatic follow-up', text: 'Email templates, sequences and reminders, so no open proposal goes unanswered.' },
+        { title: 'AI in meetings and coaching', text: 'Notes, a summary and suggested CRM updates after every meeting: the salesperson approves, and the data stays current. Once a month you pick a meeting, and AI shows you what went well and what could be better.' },
+      ],
+      principles: [
+        { title: 'AI under control', text: 'Company data stays in company systems – with permissions and approved tools, not in personal accounts.' },
+        { title: 'Your ERP stays', text: 'The sales CRM runs alongside it, not instead of it. Where needed, we connect them via API: won deals move across straight away, and revenue data flows back.' },
+      ],
+    },
+    schedule: {
+      eyebrow: `Programme · 16 Dec & 12 Jan · ${time}`, title: 'Three hours, one big topic',
+      rows: [
+        { time: '10:30–11:15', title: 'Brunch and networking' },
+        { time: '11:15–12:45', title: 'AI in sales: three turning points', note: 'Three moments that made our jaws drop.', main: true },
+        { time: '12:45–13:30', title: 'Questions, networking and informal consultations' },
+      ],
+    },
+    format: {
+      eyebrow: 'Format', title: 'Leaders talking to leaders',
+      lead: `It’s not a training session, and it’s not a product presentation. ${hosts} from ADL Nexus introduce and moderate the conversation. The participants do the rest of the talking.`,
+      ticks: ['Real situations from medium-sized and large companies in the region, with numbers', 'Leaders talking openly about what worked – and what didn’t the first time', 'A small group of no more than 15 people, so every question gets time'],
+      role: 'Hosts and moderators of the brunch',
+    },
+    clients: { eyebrow: 'Who already works this way', title: 'Real results from real businesses', more: 'More customer stories →', disclaimer: 'Pipedrive customer stories. Figures are provided by the customers themselves.' },
+    calculator: {
+      eyebrow: 'Calculator', title: 'How much is your sales team leaving on the table today?',
+      lead: 'Four inputs, thirty seconds. See how much time goes on admin and reporting, and how many sales are lost to proposals without follow-up.',
+      reps: 'Number of salespeople', negs: 'Client meetings per salesperson per month', deal: 'Average deal value', state: 'How do you work today?',
+      states: [
+        { value: 'excel', title: 'Excel / no CRM', text: 'Data lives in spreadsheets and inboxes; proposals usually aren’t followed up.' },
+        { value: 'crm', title: 'CRM filled in by hand', text: 'Salespeople write notes after meetings; follow-up is down to luck.' },
+        { value: 'ai', title: 'CRM + AI notes', text: 'Notes are created automatically; most proposals get a follow-up.' },
+      ],
+      result: 'Estimated annual potential', resultSub: 'salary cost savings + additional revenue',
+      hours: 'Time freed up per month', meet: 'Extra meetings in salespeople’s freed-up time', meetSub: 'per month',
+      save: 'Salary savings on admin and reporting, per year', rev: 'Additional revenue from consistent follow-up, per year',
+      cta: 'We’ll show you how – apply', est: 'An estimate, not a promise. We’ll go through it with your numbers at the brunch.',
+      methodTitle: 'How does the calculator work?',
+      method: [
+        `Hourly rates: a salesperson at ${rate.rep} monthly employer cost (about ${rate.repHour}/hour), a sales leader at ${rate.mgr} (about ${rate.mgrHour}/hour), with ${rate.hours} working hours a month.`,
+        'Admin after each meeting (notes, CRM update, next step): 30 minutes with Excel, 20 minutes with a manually updated CRM, 10 minutes with AI notes. With Pipedrive, AI notes and approved CRM update suggestions, we count 5 minutes.',
+        'Monthly report for the board (collecting and cleaning data, dashboard): Excel 8 hours + 30 minutes per salesperson, manual CRM 4 hours + 20 minutes, AI notes 2 hours + 5 minutes. With self-updating dashboards and AI for leaders, we count 1 hour a month.',
+        'Proposals: 40% of meetings become a proposal. Share followed up today: Excel 30%, manual CRM 50%, AI notes 70%; with automatic sequences and reminders, 90%.',
+        'Additional revenue: conservatively, +10 percentage points of win probability for every proposal that previously had no follow-up and now will, multiplied by the average deal value.',
+        'Extra meetings: salespeople’s freed-up time divided by 1.5 hours per meeting (preparation + travel + meeting).',
+        'The result is a rough estimate, not a guarantee. The real impact depends on your processes, the quality of implementation and your team’s discipline.',
+      ],
+    },
+    checklist: {
+      eyebrow: 'What you take home', title: 'Sales audit checklist',
+      lead: 'Go through it with your team the next morning. If you like, we’ll go through it together in 30 minutes after the brunch.',
+      items: ['Where do leads get lost between arriving and the first call?', 'How many open proposals have a next step?', 'How credible is your quarterly forecast?', 'What happens to clients when a salesperson leaves?', 'Where is your team using AI – and who knows about it?'],
+    },
+    audience: {
+      eyebrow: 'Who it’s for', title: 'For managing directors and sales leaders', fitTitle: 'It’s for you if you',
+      fit: ['lead a sales team of at least 3 people,', 'decide – or prepare the decision – on your team’s tools,', 'need more predictable business to hit your 2027 targets.'],
+      altTitle: 'Only hiring your first 1–3 salespeople?', altText: 'A free demo of Pipedrive’s AI features – or a free trial – is a better place for you to start.', altCta: 'Request a free demo',
+    },
+    faq: {
+      eyebrow: 'Frequently asked questions', title: 'Before you apply',
+      items: [
+        ['Is this a product presentation?', 'No. It’s a conversation between leaders about real client situations. We use Pipedrive in the examples because it’s what we work with, but you’ll leave with useful insights even if you never change systems.'],
+        ['Do we need a CRM to attend?', 'No. You can come from Excel, an ERP module or another CRM.'],
+        ['How does applying work?', 'Fill in the form below. We review every application and confirm your place personally by email. A maximum of 15 leaders per session.'],
+        ['How does the invitation code work?', 'We send the code in a personal invitation. It’s linked to your name, and you can enter it in the form by the deadline in the invitation.'],
+        ['Can I bring a colleague?', 'Yes, if they also lead a sales team or are involved in the decision. Let us know in the form or in your reply to the confirmation email.'],
+        ['What if I can’t make it after all?', 'Let us know at least two days in advance so we can give your place to someone on the waiting list.'],
+      ],
+      access: 'Parking and access', accessPlaceholder: '[Recommended parking. Public transport. Step-free access.]',
+    },
+    apply: {
+      eyebrow: 'Apply', title: 'Reserve your place', lead: 'A maximum of 15 leaders per session. We review each application individually and confirm your place by email.',
+      noscript: 'The application form needs JavaScript.', openForm: 'Open the form on Pipedrive →',
+    },
+  },
+  sr: {
+    title: 'Business Brunch za prodajne lidere — ADL Nexus',
+    description: `Brunch za lidere koji vode prodajni tim od najmanje 3 osobe: AI u prodaji, transparentan tim i predvidiva prognoza. 16. decembar 2026. i 12. januar 2027, ${time}, ${venue.name}, ${venue.city}.`,
+    quote: ['„', '”'],
+    hero: {
+      h1: ['Više rezultata sa istim ', 'prodajnim timom'], sub: 'AI u prodaji.',
+      desc: 'Brunch za lidere koji vode prodajni tim od najmanje 3 osobe. Na stvarnim primerima pokazujemo kako rad tima postaje transparentan, a prognoza – predvidiva.',
+      topicsLabel: 'Teme', topics: ['AI na prodajnom sastanku', 'AI za lidera, na podacima iz CRM-a', 'Upravljanje vremenom prodavaca', 'Automatski follow-up', 'ROI marketinga kroz ceo funnel'],
+      jumpLabel: 'Na ovoj stranici', jump: ['Program', 'Raspored', 'Kalkulator', 'FAQ', 'Prijava'],
+      cta: 'Prijavi se na brunch →', note: 'Najviše 15 lidera po terminu. Svaku prijavu lično potvrđujemo.',
+    },
+    dates: [
+      { month: 'DEC', day: '16', long: 'Sreda, 16. decembar 2026.', short: 'Sre, 16. dec 2026.' },
+      { month: 'JAN', day: '12', long: 'Utorak, 12. januar 2027.', short: 'Uto, 12. jan 2027.' },
+    ],
+    bothDates: 'Sreda, 16. decembar 2026. ili utorak, 12. januar 2027.',
+    pains: {
+      eyebrow: 'Zvuči poznato?', title: 'Odgovori su u tabelama, inboxima i u glavama ljudi',
+      items: [
+        { title: 'Uprava pita svakog meseca. Odgovor je u Excelu i u glavama prodavaca.', quote: '„Koliko zatvaramo sledećeg kvartala?”', text: 'Popodne provodiš zvoneći timu, sve skupiš u tabelu i oduzmeš 30% da budeš siguran.' },
+        { title: 'Poslato 40 ponuda. Da li je iko uradio follow-up?', text: 'ERP vidi samo porudžbinu. Sve pre toga živi u inboxima prodavaca – a pola se zaboravi posle dve nedelje.' },
+        { title: 'Najbolji prodavac daje otkaz.', text: 'Kontakti su bili u njegovom telefonu, pregovori u njegovoj glavi. Za šest meseci sa njim odlaze i dva ključna klijenta.' },
+        { title: 'Tvoj tim već koristi AI. Samo ti to ne znaš.', text: 'Tenderska dokumentacija klijenta i vaš cenovnik završavaju na privatnom ChatGPT nalogu, jer firma nema odobren alat.' },
+      ],
+      callout: 'AI vredi onoliko koliko su dobri podaci koje joj daš. Neki od tvojih konkurenata godinama skupljaju podatke o pozivima, sastancima i klijentima. Svaki mesec čekanja povećava njihovu prednost.',
+    },
+    areas: {
+      eyebrow: 'O čemu pričamo', title: '5 oblasti u kojima moderni alati odmah poboljšavaju učinak tima',
+      items: [
+        { title: 'Transparentan tim, predvidiva prognoza', text: 'Dashboard-i koji se sami ažuriraju i AI za lidera koju direktno u četu pitaš šta se danas desilo, ko je na čemu radio i šta je napredovalo. Vidiš ROI marketinga po kanalu i prodavcu, od leada do ugovora.' },
+        { title: 'Upravljanje vremenom prodavaca', text: 'Prodavcima treba brz alat za zadatke na mobilnom, koji rado koriste. Ako ga koriste, imaš podatke – a podaci pokazuju da li njihovo vreme ide na prave poslove.' },
+        { title: 'Nijedan lead se ne gubi', text: 'Leadovi iz kampanja, kupljenih baza i sa sajta odmah ulaze u CRM, sa odgovornom osobom i sledećim korakom.' },
+        { title: 'Automatski follow-up', text: 'Šabloni mejlova, sekvence i podsetnici, da nijedna otvorena ponuda ne ostane bez odgovora.' },
+        { title: 'AI na sastancima i u coachingu', text: 'Beleške, rezime i predlog ažuriranja CRM-a posle svakog sastanka: prodavac odobri, podaci ostaju ažurni. Jednom mesečno izabereš sastanak, a AI ti pokaže šta je bilo dobro i šta može bolje.' },
+      ],
+      principles: [
+        { title: 'AI pod kontrolom', text: 'Podaci firme ostaju u sistemima firme – sa dozvolama i odobrenim alatima, ne na privatnim nalozima.' },
+        { title: 'Tvoj ERP ostaje', text: 'Prodajni CRM ide pored njega, ne umesto njega. Po potrebi ih povezujemo preko API-ja: dobijen posao odmah prelazi, a podaci o prihodu se vraćaju.' },
+      ],
+    },
+    schedule: {
+      eyebrow: `Program · 16. dec & 12. jan · ${time}`, title: 'Tri sata, jedna velika tema',
+      rows: [
+        { time: '10:30–11:15', title: 'Brunch i networking' },
+        { time: '11:15–12:45', title: 'AI u prodaji: tri preokreta', note: 'Tri trenutka od kojih nam je vilica pala.', main: true },
+        { time: '12:45–13:30', title: 'Pitanja, networking i neformalne konsultacije' },
+      ],
+    },
+    format: {
+      eyebrow: 'Format', title: 'Lideri razgovaraju sa liderima',
+      lead: `Nije trening, nije ni prezentacija proizvoda. ${hosts} iz ADL Nexus-a predstavljaju i moderiraju razgovor. Ostalo pričaju učesnici.`,
+      ticks: ['Stvarne situacije iz srednjih i velikih firmi iz regiona, sa brojkama', 'Lideri koji otvoreno pričaju šta je uspelo – a šta ne iz prve', 'Mala grupa, najviše 15 ljudi, da svako pitanje ima vremena'],
+      role: 'Domaćini i moderatori brunch-a',
+    },
+    clients: { eyebrow: 'Ko već radi ovako', title: 'Stvarni rezultati stvarnih firmi', more: 'Više iskustava korisnika →', disclaimer: 'Priče Pipedrive klijenata. Brojke potiču od samih klijenata.' },
+    calculator: {
+      eyebrow: 'Kalkulator', title: 'Koliko tvoj prodajni tim danas ostavlja na stolu?',
+      lead: 'Četiri podatka, trideset sekundi. Vidi koliko vremena odlazi na administraciju i izveštaje i koliko prodaje se gubi zbog ponuda bez follow-upa.',
+      reps: 'Broj prodavaca', negs: 'Sastanci sa klijentima / prodavac / mesec', deal: 'Prosečna vrednost posla', state: 'Kako danas radite?',
+      states: [
+        { value: 'excel', title: 'Excel / bez CRM-a', text: 'Podaci su u tabelama i inboxima; ponude se obično ne prate.' },
+        { value: 'crm', title: 'CRM se popunjava ručno', text: 'Prodavci pišu beleške posle sastanka; follow-up je stvar sreće.' },
+        { value: 'ai', title: 'CRM + AI beleške', text: 'Beleške se prave automatski; većina ponuda ima follow-up.' },
+      ],
+      result: 'Procenjeni godišnji potencijal', resultSub: 'ušteda na troškovima zarada + dodatni prihod',
+      hours: 'Oslobođeno vreme mesečno', meet: 'Dodatni sastanci u oslobođenom vremenu prodavaca', meetSub: 'mesečno',
+      save: 'Ušteda na zaradama za administraciju i izveštaje, godišnje', rev: 'Dodatni prihod od doslednog follow-upa, godišnje',
+      cta: 'Pokazaćemo kako – prijavi se', est: 'Procena, ne obećanje. Na brunch-u je prolazimo sa tvojim brojkama.',
+      methodTitle: 'Kako radi kalkulator?',
+      method: [
+        `Satnice: prodavac sa ${rate.rep} mesečnog troška poslodavca (oko ${rate.repHour}/sat), prodajni lider sa ${rate.mgr} (oko ${rate.mgrHour}/sat), uz ${rate.hours} radnih sati mesečno.`,
+        'Administracija posle svakog sastanka (beleške, ažuriranje CRM-a, sledeći korak): 30 minuta sa Excelom, 20 minuta sa ručno popunjavanim CRM-om, 10 minuta sa AI beleškama. Uz Pipedrive, AI beleške i odobrene predloge ažuriranja CRM-a računamo 5 minuta.',
+        'Mesečni izveštaj za upravu (prikupljanje, čišćenje podataka, dashboard): Excel 8 sati + 30 minuta po prodavcu, ručni CRM 4 sata + 20 minuta, AI beleške 2 sata + 5 minuta. Uz dashboard-e koji se sami ažuriraju i AI za lidera računamo 1 sat mesečno.',
+        'Ponude: 40% sastanaka postaje ponuda. Udeo sa follow-upom danas: Excel 30%, ručni CRM 50%, AI beleške 70%; uz automatske sekvence i podsetnike 90%.',
+        'Dodatni prihod: konzervativno, +10 procentnih poena šanse za dobitak za svaku ponudu koja ranije nije imala follow-up, a od sada će imati, pomnoženo prosečnom vrednošću posla.',
+        'Dodatni sastanci: oslobođeno vreme prodavaca podeljeno sa 1,5 sati po sastanku (priprema + put + sastanak).',
+        'Rezultat je okvirna procena, ne garancija. Stvarni uticaj zavisi od vaših procesa, kvaliteta implementacije i discipline tima.',
+      ],
+    },
+    checklist: {
+      eyebrow: 'Šta nosiš kući', title: 'Checklista za reviziju prodaje',
+      lead: 'Prođi je sa timom sledećeg jutra. Ako želiš, prolazimo je zajedno za 30 minuta posle brunch-a.',
+      items: ['Gde se leadovi gube između dolaska i prvog poziva?', 'Koliko otvorenih ponuda ima sledeći korak?', 'Koliko je verodostojna tvoja kvartalna prognoza?', 'Šta se dešava sa klijentima kad prodavac ode?', 'Gde tim koristi AI – i ko to zna?'],
+    },
+    audience: {
+      eyebrow: 'Za koga', title: 'Za direktore i prodajne lidere', fitTitle: 'Za tebe je ako',
+      fit: ['vodiš prodajni tim od najmanje 3 osobe,', 'odlučuješ – ili pripremaš odluku – o alatima tima,', 'ti treba predvidivije poslovanje za ciljeve u 2027.'],
+      altTitle: 'Tek zapošljavaš prva 1–3 prodavca?', altText: 'Besplatan demo AI funkcija Pipedrive-a – ili besplatna proba – bolji je početak za tebe.', altCta: 'Zatraži besplatan demo',
+    },
+    faq: {
+      eyebrow: 'Česta pitanja', title: 'Pre nego što se prijaviš',
+      items: [
+        ['Da li je ovo prezentacija proizvoda?', 'Ne. To je razgovor između lidera o stvarnim situacijama klijenata. U primerima koristimo Pipedrive jer radimo sa njim, ali odlaziš sa korisnim uvidima i ako nikad ne promeniš sistem.'],
+        ['Da li moramo imati CRM da bismo došli?', 'Ne. Možeš doći iz Excela, iz ERP modula ili iz drugog CRM-a.'],
+        ['Kako funkcioniše prijava?', 'Popuni formular ispod. Pregledamo svaku prijavu i lično ti potvrđujemo mesto mejlom. Najviše 15 lidera po terminu.'],
+        ['Kako funkcioniše pozivni kod?', 'Kod šaljemo u ličnoj pozivnici. Vezan je za tvoje ime i možeš ga uneti u formular do roka iz pozivnice.'],
+        ['Mogu li da dovedem kolegu?', 'Da, ako i on vodi prodajni tim ili učestvuje u odluci. Napiši nam u formularu ili u odgovoru na mejl potvrde.'],
+        ['Šta ako ipak ne mogu da dođem?', 'Javi nam najmanje dva dana ranije, da mesto damo nekome sa liste čekanja.'],
+      ],
+      access: 'Parking i pristup', accessPlaceholder: '[Preporučeni parking. Javni prevoz. Pristup bez stepenica.]',
+    },
+    apply: {
+      eyebrow: 'Prijava', title: 'Rezerviši svoje mesto', lead: 'Najviše 15 lidera po terminu. Svaku prijavu pregledamo pojedinačno i mesto potvrđujemo mejlom.',
+      noscript: 'Formular za prijavu zahteva JavaScript.', openForm: 'Otvori formular na Pipedrive-u →',
+    },
+  },
+}[lang];
+
+const sectionIds = ['program', 'schedule', 'calculator', 'faq', 'apply'];
+// Customer results reuse the approved Pipedrive stories (Boost Transport, McKeon Group).
+type Story = [string, string, string, string, [string, string][]];
+const caseStories = (stories[lang] as Story[]).filter(([, , , role]) => /Boost Transport|McKeon Group/.test(role));
+const storiesHref = `${routeFor(lang, '/solutions/pipedrive')}#pipedrive-stories`;
+const demoHref = `${routeFor(lang, '/contact')}?solution=pipedrive#start-a-conversation`;
+// Pipedrive web form "Sales Leaders Brunch – registration" (managed by PartnerScaleHub).
+const brunchFormUrl = 'https://webforms.pipedrive.com/f/6qbHAeQRYqhIbH0kF1vNPtj4A0brAmJ1aGOFHcVXp8esnTvp39KzrGeFip7OEWvPRF';
+const { hero, pains, areas, schedule, format, clients, calculator: c, checklist, audience, faq, apply } = copy;
+---
+<BaseLayout lang={lang} title={copy.title} description={copy.description} brandVariant="green" footerVariant="pipedrive">
+<div class="brunch">
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Business Brunch · {venue.city} · {venue.name}</p>
+      <h1>{hero.h1[0]}<em>{hero.h1[1]}</em></h1>
+      <p class="sub">{hero.sub}</p>
+      <p class="desc">{hero.desc}</p>
+      <ul class="chips" aria-label={hero.topicsLabel}>{hero.topics.map(topic => <li>{topic}</li>)}</ul>
+      <nav class="jump" aria-label={hero.jumpLabel}>{hero.jump.map((label, index) => <a href={`#${sectionIds[index]}`}>{label}</a>)}</nav>
+    </div>
+    <div class="dates">
+      {copy.dates.map(date => <div class="date"><div class="cal" aria-hidden="true"><div class="m">{date.month}</div><div class="d">{date.day}</div></div><div><p class="t">{date.long}</p><p class="s">{time} · {venue.name}, {venue.street}</p></div></div>)}
+      <div class="hero-cta">
+        <a class="btn" href="#apply">{hero.cta}</a>
+        <p class="note">{hero.note}</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="soft">
+  <div class="wrap">
+    <p class="eyebrow">{pains.eyebrow}</p>
+    <h2>{pains.title}</h2>
+    <div class="pains">
+      {pains.items.map(item => <div class="card"><h3>{item.title}</h3><p>{item.quote && <><span class="q">{item.quote}</span> </>}{item.text}</p></div>)}
+    </div>
+    <p class="callout">{pains.callout}</p>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <p class="eyebrow">{areas.eyebrow}</p>
+    <h2>{areas.title}</h2>
+    <div class="areas">
+      {areas.items.map((item, index) => <div class="card"><span class="num">{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></div>)}
+    </div>
+    <div class="principles">
+      {areas.principles.map(item => <div class="principle"><h3>{item.title}</h3><p>{item.text}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="schedule">
+  <div class="wrap">
+    <p class="eyebrow">{schedule.eyebrow}</p>
+    <h2>{schedule.title}</h2>
+    <ol class="agenda">
+      {schedule.rows.map(row => <li class:list={['row', { main: row.main }]}><span class="time">{row.time}</span><span class="what">{row.title}{row.note && <small>{row.note}</small>}</span></li>)}
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap format-grid">
+    <div>
+      <p class="eyebrow">{format.eyebrow}</p>
+      <h2>{format.title}</h2>
+      <p class="lead">{format.lead}</p>
+      <ul class="ticks">{format.ticks.map(tick => <li>{tick}</li>)}</ul>
+    </div>
+    <div class="host">
+      <img class="avatar" src="/brand/adl-nexus-symbol-blue.svg" alt="" width="140" height="140" />
+      <b>{hosts}</b>
+      <span>ADL Nexus · Pipedrive Premier Partner</span>
+      <span>{format.role}</span>
+      <p class="contact">{contactEmails.map(email => <a href={`mailto:${email}`}>{email}</a>)}</p>
+    </div>
+  </div>
+</section>
+
+<section class="clients">
+  <div class="wrap">
+    <p class="eyebrow">{clients.eyebrow}</p>
+    <h2>{clients.title}</h2>
+    <div class="cases">
+      {caseStories.map(([category, quote, name, role, metrics]) => <div class="case">
+        <p class="ind">{category}</p>
+        <p class="big">{metrics[0]?.[1]}</p>
+        <p class="bigs">{metrics.map(([label, value]) => `${label}: ${value}`).join(' · ')}</p>
+        <blockquote>{copy.quote[0]}{quote}{copy.quote[1]}</blockquote>
+        <p class="who">{name}, {role}</p>
+        <a href={storiesHref}>{clients.more}</a>
+      </div>)}
+    </div>
+    <p class="disclaimer">{clients.disclaimer}</p>
+  </div>
+</section>
+
+<section class="soft" id="calculator">
+  <div class="wrap">
+    <p class="eyebrow">{c.eyebrow}</p>
+    <h2>{c.title}</h2>
+    <p class="lead">{c.lead}</p>
+    <div class="calc" data-calc={JSON.stringify(calc)}>
+      <div class="panel">
+        <label class="field"><span class="lab"><span>{c.reps}</span><output class="val" data-out="reps">8</output></span><input type="range" name="reps" min="3" max="50" step="1" value="8" /></label>
+        <label class="field"><span class="lab"><span>{c.negs}</span><output class="val" data-out="negs">20</output></span><input type="range" name="negs" min="5" max="60" step="1" value="20" /></label>
+        <label class="field"><span class="lab"><span>{c.deal}</span><output class="val" data-out="deal">{eur(10000)}</output></span><input type="range" name="deal" min="1000" max="250000" step="500" value="10000" /></label>
+        <fieldset class="field last">
+          <legend class="lab">{c.state}</legend>
+          <div class="opts">
+            {c.states.map(state => <label class="opt"><input type="radio" name="state" value={state.value} checked={state.value === 'crm'} /><b>{state.title}</b><span>{state.text}</span></label>)}
+          </div>
+        </fieldset>
+      </div>
+      <div class="res" aria-live="polite">
+        <p class="k">{c.result}</p>
+        <p class="total" data-out="total">–</p>
+        <p class="tsub">{c.resultSub}</p>
+        <dl class="lines">
+          <div class="line"><dt>{c.hours}</dt><dd data-out="hours">–</dd></div>
+          <div class="line"><dt>{c.meet}<small>{c.meetSub}</small></dt><dd data-out="meet">–</dd></div>
+          <div class="line"><dt>{c.save}</dt><dd data-out="save">–</dd></div>
+          <div class="line"><dt>{c.rev}</dt><dd data-out="rev">–</dd></div>
+        </dl>
+        <a class="btn" href="#apply">{c.cta}</a>
+        <p class="est">{c.est}</p>
+      </div>
+    </div>
+    <details class="method"><summary>{c.methodTitle}</summary>
+      <ul>{c.method.map(item => <li>{item}</li>)}</ul>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap check-grid">
+    <div>
+      <p class="eyebrow">{checklist.eyebrow}</p>
+      <h2>{checklist.title}</h2>
+      <p class="lead">{checklist.lead}</p>
+    </div>
+    <ol class="cl">{checklist.items.map(item => <li>{item}</li>)}</ol>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <p class="eyebrow">{audience.eyebrow}</p>
+    <h2>{audience.title}</h2>
+    <div class="aud">
+      <div class="box">
+        <h3>{audience.fitTitle}</h3>
+        <ul class="ticks">{audience.fit.map(item => <li>{item}</li>)}</ul>
+      </div>
+      <div class="box alt">
+        <h3>{audience.altTitle}</h3>
+        <p>{audience.altText}</p>
+        <a class="btn ghost" href={demoHref}>{audience.altCta}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">{faq.eyebrow}</p>
+    <h2>{faq.title}</h2>
+    <div class="faq">
+      {faq.items.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      <details><summary>{faq.access}</summary><p>{place}. <span class="ph">{faq.accessPlaceholder}</span></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="apply" id="apply">
+  <div class="wrap apply-grid">
+    <div>
+      <p class="eyebrow">{apply.eyebrow}</p>
+      <h2>{apply.title}</h2>
+      <p class="lead">{apply.lead}</p>
+      <ul class="when">
+        <li><span aria-hidden="true">📅</span> {copy.bothDates}</li>
+        <li><span aria-hidden="true">🕥</span> {time}</li>
+        <li><span aria-hidden="true">📍</span> {place}</li>
+      </ul>
+    </div>
+    <div class="apply-form">
+      <!-- Pipedrive web form "Sales Leaders Brunch – registration"; after sending, Pipedrive redirects to ./thank-you/. -->
+      <div class="pipedriveWebForms" data-pd-webforms={brunchFormUrl}><script is:inline src="https://webforms.pipedrive.com/f/loader"></script></div>
+      <noscript><p class="formnote">{apply.noscript} <a href={brunchFormUrl}>{apply.openForm}</a></p></noscript>
+    </div>
+  </div>
+</section>
+
+</div>
+</BaseLayout>
+
+<script>
+  type State = { admin: number; repH: number; repMin: number; fu: number };
+  type Config = { locale: string; currency: string; salespersonMonthlyCost: number; managerMonthlyCost: number; workHoursPerMonth: number; compactFrom: number; states: Record<string, State>; target: { admin: number; repH: number; fu: number }; proposalRate: number; winUplift: number; hoursPerMeeting: number };
+
+  const calcRoot = document.querySelector<HTMLElement>('[data-calc]');
+  if (calcRoot?.dataset.calc) {
+    const c = JSON.parse(calcRoot.dataset.calc) as Config;
+    const out = (key: string, text: string) => { const el = calcRoot.querySelector(`[data-out="${key}"]`); if (el) el.textContent = text; };
+    const value = (name: string) => Number(calcRoot.querySelector<HTMLInputElement>(`input[name="${name}"]`)?.value ?? 0);
+    const money = (v: number, compact = false) => {
+      try { return new Intl.NumberFormat(c.locale, { style: 'currency', currency: c.currency, maximumFractionDigits: compact ? 1 : 0, notation: compact ? 'compact' : 'standard' }).format(v); }
+      catch { return `${Math.round(v).toLocaleString()} ${c.currency}`; }
+    };
+    const update = () => {
+      const reps = value('reps'), negs = value('negs'), deal = value('deal');
+      const st = c.states[calcRoot.querySelector<HTMLInputElement>('input[name="state"]:checked')?.value ?? 'crm'];
+      const repRate = c.salespersonMonthlyCost / c.workHoursPerMonth;
+      const mgrRate = c.managerMonthlyCost / c.workHoursPerMonth;
+      const repHours = reps * negs * (st.admin - c.target.admin) / 60;
+      const mgrHours = Math.max(0, (st.repH + reps * st.repMin / 60) - c.target.repH);
+      const saving = (repHours * repRate + mgrHours * mgrRate) * 12;
+      const revenue = reps * negs * c.proposalRate * (c.target.fu - st.fu) * c.winUplift * deal * 12;
+      out('reps', String(reps)); out('negs', String(negs)); out('deal', money(deal));
+      out('total', money(saving + revenue, saving + revenue >= c.compactFrom));
+      out('hours', `${Math.round(repHours + mgrHours)} h`);
+      out('meet', `+${Math.floor(repHours / c.hoursPerMeeting)}`);
+      out('save', money(saving, saving >= c.compactFrom));
+      out('rev', money(revenue, revenue >= c.compactFrom));
+    };
+    calcRoot.addEventListener('input', update);
+    calcRoot.addEventListener('change', update);
+    update();
+  }
+</script>
+
+<style>
+  .brunch { --b-ink:#1a171b; --b-ink-2:#3f4a45; --b-muted:#6f6a66; --b-green:#1f5b49; --b-deep:#073d32; --b-dark:#0b2a22; --b-mint:#e7f3ef; --b-soft:#f7f4ef; --b-line:#e2ddd4; --b-gold:#ffca45; --focus-color:#1f5b49; color:var(--b-ink); background:#fffdfb; line-height:1.55; }
+  .brunch :where(h1,h2,h3,p) { margin:0; }
+  .brunch section { padding:clamp(3.5rem,7vw,5.5rem) 0; scroll-margin-top:76px; }
+  .wrap { width:min(calc(100% - 2.5rem),1120px); margin-inline:auto; }
+  .soft { background:var(--b-soft); }
+  .eyebrow { margin:0 0 .9rem; color:#c04416; font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+  .brunch h2 { max-width:820px; font-size:clamp(1.75rem,3.6vw,2.5rem); font-weight:750; line-height:1.15; letter-spacing:-.02em; }
+  .brunch h3 { font-size:1.2rem; font-weight:750; line-height:1.25; }
+  .lead { max-width:720px; margin-top:1rem; color:var(--b-ink-2); font-size:1.125rem; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.9rem 1.6rem; border:0; border-radius:14px; background:var(--b-green); color:#fff; font-size:1rem; font-weight:750; text-decoration:none; cursor:pointer; transition:background .15s; }
+  .btn:hover { background:var(--b-deep); }
+  .btn.ghost { border:1.5px solid var(--b-green); background:#fff; color:var(--b-green); }
+  .btn.ghost:hover { background:var(--b-green); color:#fff; }
+  .ph { padding:0 4px; border-radius:4px; background:#fff3c4; outline:1.5px dashed #e0a800; outline-offset:1px; color:inherit; }
+  .card { padding:1.6rem; border:1px solid var(--b-line); border-radius:16px; background:#fff; }
+  .card p { margin-top:.6rem; color:var(--b-ink-2); }
+  .ticks { display:grid; gap:.75rem; margin:1.5rem 0 0; padding:0; list-style:none; }
+  .ticks li { display:flex; gap:.75rem; font-size:1.05rem; }
+  .ticks li::before { content:""; flex:none; width:22px; height:22px; margin-top:2px; border-radius:50%; background:var(--b-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+
+  /* hero */
+  .hero { padding:clamp(3rem,7vw,4.5rem) 0 clamp(3.5rem,7vw,5.5rem); background:linear-gradient(180deg,var(--b-soft) 0%,#fffdfb 100%); }
+  .hero-grid { display:grid; grid-template-columns:1.25fr .9fr; gap:clamp(2.25rem,5vw,3.5rem); align-items:start; }
+  .hero h1 { color:var(--b-deep); font-size:clamp(2.1rem,4.8vw,3.25rem); font-weight:750; line-height:1.06; letter-spacing:-.03em; }
+  .hero h1 em { font-style:normal; color:var(--b-green); background:linear-gradient(transparent 62%,var(--b-gold) 62%); }
+  .sub { margin-top:1.1rem !important; font-size:clamp(1.35rem,2.6vw,1.75rem); font-weight:750; }
+  .desc { max-width:600px; margin-top:1.1rem !important; color:var(--b-ink-2); font-size:1.125rem; }
+  .chips { display:flex; flex-wrap:wrap; gap:.6rem; margin:1.6rem 0 0; padding:0; list-style:none; }
+  .chips li { padding:.5rem .9rem; border:1px solid var(--b-line); border-radius:999px; background:#fff; font-size:.875rem; font-weight:600; }
+  .jump { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; margin-top:1.6rem; font-size:.95rem; font-weight:650; }
+  .jump a { color:var(--b-green); text-decoration:underline; text-underline-offset:.25em; }
+  .dates { display:grid; gap:.9rem; }
+  .date { display:flex; align-items:center; gap:1.1rem; padding:1.1rem 1.25rem; border:1px solid var(--b-line); border-radius:16px; background:#fff; }
+  .cal { flex:none; width:66px; overflow:hidden; border:1px solid var(--b-line); border-radius:12px; text-align:center; }
+  .cal .m { padding:4px 0; background:var(--b-green); color:#fff; font-size:.75rem; font-weight:700; letter-spacing:.1em; }
+  .cal .d { padding:4px 0 6px; font-size:1.75rem; font-weight:800; }
+  .date .t { font-size:1.06rem; font-weight:700; }
+  .date .s { margin-top:2px; color:var(--b-muted); font-size:.875rem; }
+  .hero-cta { padding:1.25rem; border:1px solid var(--b-line); border-radius:16px; background:#fff; }
+  .hero-cta .btn { width:100%; }
+  .note { margin-top:.75rem !important; color:var(--b-muted); font-size:.85rem; }
+
+  /* pains, areas */
+  .pains { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-top:2.5rem; }
+  .pains h3 { font-size:1.25rem; }
+  .q { color:var(--b-ink); font-style:italic; font-weight:500; }
+  .callout { max-width:900px; margin-top:1.75rem !important; padding:1.5rem 1.75rem; border-radius:16px; background:var(--b-dark); color:#fff; font-size:1.125rem; font-weight:500; }
+  .areas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:1.1rem; margin-top:2.5rem; }
+  .num { display:grid; place-items:center; width:36px; height:36px; margin-bottom:.9rem; border-radius:50%; background:var(--b-mint); color:var(--b-green); font-weight:800; }
+  .principles { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-top:1.1rem; }
+  .principle { padding:1.4rem 1.6rem; border-left:4px solid var(--b-green); border-radius:16px; background:var(--b-soft); }
+  .principle p { margin-top:.4rem; color:var(--b-ink-2); }
+
+  /* agenda */
+  .agenda { margin:2.25rem 0 0; padding:0; border-top:1px solid var(--b-line); list-style:none; }
+  .row { display:grid; grid-template-columns:180px 1fr; gap:1.5rem; padding:1.4rem 0; border-bottom:1px solid var(--b-line); }
+  .time { color:var(--b-green); font-size:1.125rem; font-weight:800; }
+  .what { font-size:1.2rem; font-weight:700; }
+  .what small { display:block; margin-top:4px; color:var(--b-muted); font-size:.95rem; font-weight:500; }
+  .row.main .what { font-size:1.375rem; }
+
+  /* format */
+  .format-grid { display:grid; grid-template-columns:1.4fr 1fr; gap:3rem; align-items:start; }
+  .host { display:grid; justify-items:center; gap:.25rem; padding:1.6rem; border:1px solid var(--b-line); border-radius:18px; background:#fff; text-align:center; }
+  .avatar { width:140px; height:140px; margin-bottom:.75rem; padding:26px; border-radius:50%; background:var(--b-soft); object-fit:contain; }
+  .host b { font-size:1.2rem; }
+  .host > span { color:var(--b-muted); font-size:.875rem; }
+  .host .contact { margin-top:.75rem !important; color:var(--b-ink-2); font-size:.9rem; }
+  .host a { color:var(--b-green); font-weight:650; text-decoration:underline; text-underline-offset:.2em; }
+
+  /* clients */
+  .clients { background:var(--b-deep); color:#fff; }
+  .clients .eyebrow, .apply .eyebrow { color:var(--b-gold); }
+  .cases { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:2.5rem; }
+  .case { padding:1.9rem; border:1px solid rgba(255,255,255,.16); border-radius:18px; background:rgba(255,255,255,.06); }
+  .ind { color:var(--b-gold); font-size:.75rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .big { margin-top:.6rem !important; color:var(--b-gold); font-size:2.75rem; font-weight:800; letter-spacing:-.03em; }
+  .bigs { margin-top:2px !important; font-size:.95rem; opacity:.85; }
+  .case blockquote { margin:1.4rem 0 0; font-size:1.06rem; font-weight:500; line-height:1.5; }
+  .who { margin-top:1.1rem !important; font-size:.95rem; opacity:.85; }
+  .case a { display:inline-block; margin-top:.9rem; color:var(--b-gold); font-weight:700; }
+  .disclaimer { margin-top:1.4rem !important; font-size:.8rem; opacity:.75; }
+
+  /* calculator */
+  .calc { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2.5rem; }
+  .panel { padding:1.75rem; border:1px solid var(--b-line); border-radius:18px; background:#fff; }
+  .field { display:block; margin:0 0 1.5rem; padding:0; border:0; min-width:0; }
+  .field.last { margin-bottom:0; }
+  .lab { display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; padding:0; font-size:.95rem; font-weight:600; }
+  .val { color:var(--b-green); font-size:1.125rem; font-weight:800; white-space:nowrap; }
+  .calc input[type=range] { width:100%; height:28px; margin-top:.75rem; accent-color:var(--b-green); }
+  .opts { display:grid; gap:.6rem; margin-top:.75rem; }
+  .opt { position:relative; display:block; padding:.75rem .9rem; border:1.5px solid var(--b-line); border-radius:12px; cursor:pointer; transition:border-color .15s,background .15s; }
+  .opt input { position:absolute; opacity:0; pointer-events:none; }
+  .opt:has(input:checked) { border-color:var(--b-green); background:var(--b-mint); }
+  .opt:has(input:focus-visible) { outline:3px solid var(--b-green); outline-offset:2px; }
+  .opt b { display:block; font-size:.95rem; }
+  .opt span { display:block; margin-top:2px; color:var(--b-muted); font-size:.85rem; }
+  .res { display:flex; flex-direction:column; padding:1.75rem; border-radius:18px; background:var(--b-dark); color:#fff; }
+  .res .k { color:var(--b-gold); font-size:.75rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .total { margin-top:.4rem !important; font-size:clamp(2.25rem,4.6vw,3.1rem); font-weight:800; letter-spacing:-.03em; }
+  .tsub { font-size:.875rem; opacity:.75; }
+  .lines { margin:1.4rem 0 1.4rem; }
+  .line { display:flex; justify-content:space-between; gap:1rem; padding:.9rem 0; border-top:1px solid rgba(255,255,255,.14); font-size:.95rem; }
+  .line dt small { display:block; margin-top:2px; font-size:.78rem; opacity:.6; }
+  .line dd { margin:0; font-size:1.125rem; font-weight:700; white-space:nowrap; }
+  .res .btn { margin-top:auto; background:var(--b-gold); color:var(--b-deep); }
+  .res .btn:hover { background:#ea9a00; }
+  .est { margin-top:.75rem !important; font-size:.8rem; text-align:center; opacity:.7; }
+  .method { margin-top:1.4rem; padding:1rem 1.25rem; border:1px solid var(--b-line); border-radius:14px; background:#fff; }
+  .method summary { font-weight:700; cursor:pointer; }
+  .method ul { display:grid; gap:.4rem; margin:.9rem 0 0; padding-left:1.25rem; color:var(--b-ink-2); font-size:.9rem; }
+
+  /* checklist, audience */
+  .check-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:3rem; align-items:start; }
+  .cl { display:grid; gap:.75rem; margin:0; padding:0; list-style:none; counter-reset:c; }
+  .cl li { display:flex; gap:.9rem; padding:1rem 1.1rem; border-radius:12px; background:var(--b-soft); font-weight:600; counter-increment:c; }
+  .cl li::before { content:counter(c); display:grid; place-items:center; flex:none; width:28px; height:28px; border:1px solid var(--b-line); border-radius:50%; background:#fff; color:var(--b-green); font-weight:800; }
+  .aud { display:grid; grid-template-columns:1.3fr 1fr; gap:1.5rem; margin-top:2.25rem; }
+  .box { padding:1.75rem; border:1px solid var(--b-line); border-radius:18px; background:#fff; }
+  .box.alt { border:0; background:var(--b-mint); }
+  .box.alt p { margin:.6rem 0 1.1rem; color:var(--b-ink-2); }
+
+  /* faq */
+  .faq { display:grid; gap:.75rem; max-width:860px; margin-top:2.25rem; }
+  .faq details { padding:1.1rem 1.4rem; border:1px solid var(--b-line); border-radius:14px; background:#fff; }
+  .faq summary { display:flex; justify-content:space-between; gap:1rem; font-size:1.06rem; font-weight:700; list-style:none; cursor:pointer; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; color:var(--b-green); font-size:1.4rem; line-height:1; }
+  .faq details[open] summary::after { content:"–"; }
+  .faq details p { margin-top:.6rem; color:var(--b-ink-2); }
+
+  /* apply */
+  .apply { background:var(--b-deep); color:#fff; }
+  .apply-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:3rem; align-items:start; }
+  .apply .lead { color:rgba(255,255,255,.82); }
+  .when { display:grid; gap:.4rem; margin:1.75rem 0 0; padding:0; font-size:.97rem; list-style:none; opacity:.92; }
+  .apply-form { min-width:0; min-height:420px; padding:1.25rem; border-radius:18px; background:#fff; color:var(--b-ink); }
+  .formnote { color:var(--b-ink-2); font-size:.95rem; text-align:center; }
+  .formnote a { color:var(--b-green); font-weight:700; text-decoration:underline; }
+
+  @media (max-width:900px) {
+    .hero-grid, .format-grid, .calc, .check-grid, .apply-grid { grid-template-columns:1fr; }
+    .format-grid, .check-grid, .apply-grid { gap:2.25rem; }
+  }
+  @media (max-width:820px) { .aud { grid-template-columns:1fr; } }
+  @media (max-width:760px) { .pains, .principles, .cases { grid-template-columns:1fr; } }
+  @media (max-width:600px) {
+    .row { grid-template-columns:1fr; gap:.25rem; }
+    .fgrid { grid-template-columns:1fr; }
+    .big { font-size:2.25rem; }
+  }
+</style>

@@ -42,7 +42,7 @@ const canonicalUrl = new URL(canonicalPath, site);
 const socialImageUrl = new URL('/og.png', site);
 const sitemapUrl = new URL('/sitemap-index.xml', site);
 const englishPlaybook = /^\/solutions\/pipedrive\/(?:knowledge-base\/[^/]+|workshop|start-trial)\/$/.test(canonicalPath);
-const pageLocales = englishPlaybook ? ['en'] as const : /^\/(?:sr\/)?solutions\/pipedrive\/(?:pricing|implementation|knowledge-base)\/$/.test(canonicalPath) ? localeCodes.filter(locale => locale !== 'es') : localeCodes;
+const pageLocales = englishPlaybook ? ['en'] as const : /^\/(?:sr\/)?solutions\/pipedrive\/(?:pricing|implementation|knowledge-base|business-brunch(?:\/thank-you)?)\/$/.test(canonicalPath) ? localeCodes.filter(locale => locale !== 'es') : localeCodes;
 const alternateFor = (locale: SiteLocale) => new URL(equivalentLocaleRoute(canonicalPath, locale), site);
 const social = socialMetadata[lang];
 const structuredData = canonicalPath === '/' && lang === 'en' ? JSON.stringify([

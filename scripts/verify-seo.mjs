@@ -45,7 +45,7 @@ for (const slug of playbookSlugs) {
   if (!knownRoutes.has(`/solutions/pipedrive/knowledge-base/${slug}/`)) errors.push(`Missing industry playbook: ${slug}`);
 }
 
-if (htmlFiles.length !== 45) errors.push(`Expected 44 content pages and one 404 page, found ${htmlFiles.length}.`);
+if (htmlFiles.length !== 49) errors.push(`Expected 48 content pages and one 404 page, found ${htmlFiles.length}.`);
 if (!existsSync(join(outputDirectory, '404.html'))) errors.push('Missing static 404.html.');
 if (existsSync(join(outputDirectory, 'de')) || existsSync(join(outputDirectory, 'ru'))) errors.push('Removed locale output still exists.');
 
@@ -63,7 +63,7 @@ for (const file of htmlFiles) {
   const robots = metas.find((tag) => tag.name === 'robots')?.content;
   const ogUrl = metas.find((tag) => tag.property === 'og:url')?.content;
   const ogImage = metas.find((tag) => tag.property === 'og:image')?.content;
-  const insightRoute = /^\/(?:sr\/|es\/)?insights\/$/.test(route) || route === "/solutions/pipedrive/start-trial/";
+  const insightRoute = /^\/(?:sr\/|es\/)?insights\/$/.test(route) || route === "/solutions/pipedrive/start-trial/" || /^\/(?:sr\/)?solutions\/pipedrive\/business-brunch\/thank-you\/$/.test(route);
   const expectedCanonical = `${productionOrigin}${route}`;
 
   if (!/<title>[^<]+<\/title>/i.test(html)) addError(route, 'missing a non-empty title');
@@ -76,7 +76,7 @@ for (const file of htmlFiles) {
   if (!metas.some((tag) => tag.name === 'twitter:title' && tag.content)) addError(route, 'missing Twitter title');
   if (!metas.some((tag) => tag.name === 'twitter:description' && tag.content)) addError(route, 'missing Twitter description');
   if (!tags(html, 'link').some((tag) => tag.rel === 'icon' && tag.href === '/favicon.svg')) addError(route, 'missing primary favicon declaration');
-  const pageLocales = /^\/solutions\/pipedrive\/(?:knowledge-base\/[^/]+|workshop|start-trial)\/$/.test(route) ? ['en'] : /^\/(?:sr\/)?solutions\/pipedrive\/(pricing|implementation|knowledge-base)\/$/.test(route) ? ['en', 'sr'] : localeCodes;
+  const pageLocales = /^\/solutions\/pipedrive\/(?:knowledge-base\/[^/]+|workshop|start-trial)\/$/.test(route) ? ['en'] : /^\/(?:sr\/)?solutions\/pipedrive\/(pricing|implementation|knowledge-base|business-brunch(?:\/thank-you)?)\/$/.test(route) ? ['en', 'sr'] : localeCodes;
   if (alternates.length !== pageLocales.length + 1) addError(route, `expected ${pageLocales.length + 1} language alternatives, found ${alternates.length}`);
   if (alternates.some(tag => tag.hreflang !== 'x-default' && !pageLocales.includes(tag.hreflang))) addError(route, 'removed language alternative');
   for (const alternate of alternates) {
@@ -84,7 +84,7 @@ for (const file of htmlFiles) {
   }
   if (!alternates.every((tag) => tag.href?.startsWith(`${productionOrigin}/`))) addError(route, 'contains a non-absolute language alternative');
   if (![...pageLocales, 'x-default'].every((locale) => alternates.some((tag) => tag.hreflang === locale))) addError(route, 'language alternatives are incomplete');
-  if (insightRoute && robots !== 'noindex, follow') addError(route, 'draft Insights route must be noindex, follow');
+  if (insightRoute && robots !== 'noindex, follow') addError(route, 'draft Insights or thank-you route must be noindex, follow');
   if (!insightRoute && robots !== 'index, follow, max-image-preview:large') addError(route, 'indexable route has unexpected robots metadata');
 
   for (const link of tags(html, 'a')) {
@@ -107,7 +107,7 @@ if (!existsSync(sitemapPath)) errors.push('Missing sitemap-0.xml.');
 if (existsSync(sitemapPath)) {
   const sitemap = readFileSync(sitemapPath, 'utf8');
   const sitemapEntries = sitemap.match(/<url>/g) ?? [];
-  if (sitemapEntries.length !== 40) errors.push(`Expected 40 indexable sitemap entries, found ${sitemapEntries.length}.`);
+  if (sitemapEntries.length !== 42) errors.push(`Expected 42 indexable sitemap entries, found ${sitemapEntries.length}.`);
   if (/\/(de|ru)\/|\/404/.test(sitemap)) errors.push('Sitemap contains a removed locale or 404 page.');
   if (sitemap.includes('/insights/')) errors.push('Draft Insights routes must not appear in the sitemap.');
   if ([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].some((match) => !match[1].startsWith(`${productionOrigin}/`))) {
@@ -135,4 +135,4 @@ if (errors.length) {
   throw new Error(`SEO verification failed:\n- ${errors.join('\n- ')}`);
 }
 
-console.log(`SEO verification passed for 44 content pages, one 404 page and 40 sitemap entries.`);
+console.log(`SEO verification passed for 48 content pages, one 404 page and 42 sitemap entries.`);

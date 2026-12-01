@@ -8,7 +8,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !/^\/(?:sr\/|es\/)?insights\/?$/.test(new URL(page).pathname) && !new URL(page).pathname.includes('/404') && !new URL(page).pathname.includes('/start-trial'),
+      filter: (page) => !/^\/(?:sr\/|es\/)?insights\/?$/.test(new URL(page).pathname) && !new URL(page).pathname.includes('/404') && !new URL(page).pathname.includes('/start-trial') && !new URL(page).pathname.includes('/thank-you'),
       i18n: {
         defaultLocale: 'en',
         locales: {
