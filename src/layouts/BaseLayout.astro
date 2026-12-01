@@ -5,6 +5,8 @@ import PipedriveFooter from '../components/PipedriveFooter.astro';
 import PipedriveTrialDialog from '../components/PipedriveTrialDialog.astro';
 import Footer from '../components/Footer.astro';
 import HomeRibbons from '../components/HomeRibbons.astro';
+import MetaPixel from '../components/MetaPixel.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 import { equivalentLocaleRoute, localeCodes, socialMetadata, type SiteLocale } from '../data/localization';
 import '../styles/global.css';
 
@@ -113,6 +115,8 @@ const structuredData = canonicalPath === '/' && lang === 'en' ? JSON.stringify([
     {!notFound && <link rel="alternate" hreflang="x-default" href={alternateFor('en').href} />}
     {structuredData && <script type="application/ld+json" set:html={structuredData} />}
     <title>{title}</title>
+    <slot name="head" />
+    <MetaPixel />
   </head>
   <body class:list={{ 'homepage': homepage, 'home-ribbon-page': !!ribbonVariant, 'services-ribbon-page': ribbonVariant === 'services', 'contact-ribbon-page': ribbonVariant === 'contact' }}>
     {footerVariant === 'pipedrive' ? <PipedriveNav lang={lang} /> : <Header dark={darkHeader} lang={lang} brandVariant={brandVariant} homepage={homepage} notFound={notFound} />}
@@ -120,5 +124,6 @@ const structuredData = canonicalPath === '/' && lang === 'en' ? JSON.stringify([
     {footerVariant === 'pipedrive' ? <PipedriveFooter lang={lang} /> : <Footer lang={lang} variant={footerVariant} />}
     {footerVariant === 'pipedrive' && <PipedriveTrialDialog lang={lang} />}
     {ribbonVariant && <HomeRibbons variant={ribbonVariant} />}
+    <CookieBanner lang={lang} />
   </body>
 </html>

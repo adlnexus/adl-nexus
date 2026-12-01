@@ -2,6 +2,8 @@ import type { SiteLocale } from './localization';
 
 // Privacy Policy copy. English follows ADL_Nexus_Privacy_Policy_Updated.docx (last updated 21 October 2026);
 // Serbian (Latin) and Spanish (Spain) are translations of it and need native-speaker and legal review.
+// 1 December 2026: Meta Pixel (consent-gated), cookie banner and "Cookie settings" added in all three
+// languages for the Sales Leaders Brunch campaign; this wording still needs owner and legal review.
 // Plain text only: the page turns privacy@adlnexus.com and https://adlnexus.com into links.
 
 type Block =
@@ -31,6 +33,7 @@ const website = 'https://adlnexus.com';
 const privacyEmail = 'privacy@adlnexus.com';
 const cloudflarePolicy = 'https://www.cloudflare.com/policies/privacy/';
 const googlePolicy = 'https://policies.google.com/privacy';
+const metaPolicy = 'https://www.facebook.com/privacy/policy/';
 
 export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
   en: {
@@ -67,6 +70,7 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
           ['Operating, maintaining and protecting our website', 'Legitimate interests in maintaining a secure and functional website.'],
           ['Complying with applicable legal requirements', 'Legal obligation.'],
           ['Establishing, exercising or defending legal claims', 'Legitimate interests, where applicable.'],
+          ['Measuring and improving our advertising on Facebook and Instagram (Meta Pixel)', 'Your consent, which you can withdraw at any time via “Cookie settings” at the bottom of every page.'],
         ] },
         p('Our legitimate interests include responding to enquiries, maintaining professional relationships, protecting our infrastructure and conducting our business responsibly.'),
         p('Where processing requires consent under applicable law, we will obtain it before carrying out that processing.'),
@@ -75,6 +79,7 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
         { type: 'providers', items: [
           { name: 'Cloudflare', text: ['Our website uses Cloudflare for infrastructure, content delivery and security-related services.', 'In providing these services, Cloudflare may process technical information, including IP addresses, request information and security-related data.'], link: { label: 'Cloudflare privacy policy', href: cloudflarePolicy } },
           { name: 'Google Workspace', text: ['We use Google Workspace to manage business email and related communications.', 'When you send an email to ADL Nexus, your message and associated personal information may be processed and stored through Google Workspace.'], link: { label: 'Google privacy policy', href: googlePolicy } },
+          { name: 'Meta Pixel', text: ['If you accept marketing cookies, our website loads the Meta Pixel, provided by Meta Platforms Ireland Limited.', 'The Meta Pixel sends Meta information such as the pages you visit, your IP address, browser and device information, and actions such as an event registration. Meta may link this information to your Facebook or Instagram account and uses it to measure and improve our ads; Meta may also process it for its own purposes, as described in its privacy policy.', 'Without your consent, the Meta Pixel is not loaded.'], link: { label: 'Meta privacy policy', href: metaPolicy } },
         ] },
         p('We use service providers in accordance with applicable data protection requirements.'),
       ] },
@@ -93,10 +98,15 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
         ] },
       ] },
       { id: 'cookies', toc: 'Cookies and similar technologies', title: 'Cookies and similar technologies', blocks: [
-        p('Our website may use cookies or similar technologies necessary for security, website delivery and essential functionality.'),
-        p('Our current Privacy Policy does not identify Google Analytics, Meta Pixel or other advertising tracking technologies as active on the website.'),
-        p('If we introduce additional analytics or marketing technologies, we will update our privacy information and implement appropriate consent controls where required by applicable law.'),
-        p('For technologies requiring prior consent, we will obtain that consent before activating them.'),
+        p('Our website uses only the storage necessary for security, website delivery and essential functionality, unless you agree to marketing cookies.'),
+        { type: 'h3', text: 'Necessary' },
+        p('Your cookie choice is saved in your browser’s local storage (adl-cookie-consent), so we do not ask again on every page. It is kept for 12 months, after which we ask again.'),
+        { type: 'h3', text: 'Marketing (only with your consent)' },
+        p('If you click “Accept” in the cookie banner, the Meta Pixel is loaded. It may set the _fbp cookie on our domain (kept for up to 90 days) and read or set cookies on Meta’s own domains, to recognise your browser and measure our ads.'),
+        p('On the Business Brunch thank-you page, the Meta Pixel also records that a registration was completed (a “Lead” event), so we can count applications that came from our ads.'),
+        p('If you click “Reject”, or make no choice, the Meta Pixel is not loaded.'),
+        { type: 'h3', text: 'Changing your choice' },
+        p('You can change or withdraw your consent at any time via “Cookie settings” at the bottom of every page. Withdrawing consent does not affect processing carried out before you withdrew it.'),
       ] },
       { id: 'sharing', toc: 'Sharing of personal data', title: 'Sharing of personal data', blocks: [
         { type: 'statement', text: 'We do not sell personal data.' },
@@ -105,7 +115,7 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
         p('We limit disclosures to what is appropriate for the relevant purpose and applicable legal requirements.'),
       ] },
       { id: 'international-transfers', toc: 'International data transfers', title: 'International data transfers', blocks: [
-        p('ADL Nexus is established in Serbia and uses international technology providers, including Cloudflare and Google Workspace.'),
+        p('ADL Nexus is established in Serbia and uses international technology providers, including Cloudflare, Google Workspace and, if you accept marketing cookies, Meta.'),
         p('As a result, certain personal data may be processed or accessed outside Serbia, including in jurisdictions where these providers or their authorised service providers operate.'),
         p('International transfers are subject to applicable data protection requirements. Where required, transfers must be supported by a legally recognised transfer basis and appropriate safeguards.'),
         p(`You may contact us at ${privacyEmail} to request further information about safeguards relevant to the processing of your personal data.`),
@@ -176,6 +186,7 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
           ['Rad, održavanje i zaštita našeg veb-sajta', 'Legitimni interes za održavanje bezbednog i funkcionalnog veb-sajta.'],
           ['Poštovanje primenljivih zakonskih zahteva', 'Zakonska obaveza.'],
           ['Utvrđivanje, ostvarivanje ili odbrana pravnih zahteva', 'Legitimni interes, kada je primenljivo.'],
+          ['Merenje i poboljšanje našeg oglašavanja na Facebooku i Instagramu (Meta Pixel)', 'Vaš pristanak, koji možete opozvati u svakom trenutku preko „Podešavanja kolačića” na dnu svake stranice.'],
         ] },
         p('Naši legitimni interesi obuhvataju odgovaranje na upite, održavanje profesionalnih odnosa, zaštitu naše infrastrukture i odgovorno poslovanje.'),
         p('Kada je za obradu prema primenljivim propisima potreban pristanak, pribavićemo ga pre početka te obrade.'),
@@ -184,6 +195,7 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
         { type: 'providers', items: [
           { name: 'Cloudflare', text: ['Naš veb-sajt koristi Cloudflare za infrastrukturu, isporuku sadržaja i usluge povezane sa bezbednošću.', 'U pružanju ovih usluga Cloudflare može obrađivati tehničke podatke, uključujući IP adrese, podatke o zahtevima i podatke povezane sa bezbednošću.'], link: { label: 'Politika privatnosti kompanije Cloudflare', href: cloudflarePolicy } },
           { name: 'Google Workspace', text: ['Google Workspace koristimo za upravljanje poslovnom e-poštom i povezanom komunikacijom.', 'Kada pošaljete poruku e-pošte kompaniji ADL Nexus, vaša poruka i povezani podaci o ličnosti mogu se obrađivati i čuvati putem usluge Google Workspace.'], link: { label: 'Politika privatnosti kompanije Google', href: googlePolicy } },
+          { name: 'Meta Pixel', text: ['Ako prihvatite marketinške kolačiće, naš veb-sajt učitava Meta Pixel, koji pruža kompanija Meta Platforms Ireland Limited.', 'Meta Pixel šalje kompaniji Meta podatke kao što su stranice koje posećujete, vaša IP adresa, podaci o pregledaču i uređaju i radnje kao što je prijava na događaj. Meta može povezati ove podatke sa vašim Facebook ili Instagram nalogom i koristi ih za merenje i poboljšanje naših oglasa; Meta ih može obrađivati i za sopstvene svrhe, kako je opisano u njenoj politici privatnosti.', 'Bez vašeg pristanka Meta Pixel se ne učitava.'], link: { label: 'Politika privatnosti kompanije Meta', href: metaPolicy } },
         ] },
         p('Pružaoce usluga angažujemo u skladu sa primenljivim zahtevima zaštite podataka.'),
       ] },
@@ -202,10 +214,15 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
         ] },
       ] },
       { id: 'cookies', toc: 'Kolačići i slične tehnologije', title: 'Kolačići i slične tehnologije', blocks: [
-        p('Naš veb-sajt može koristiti kolačiće ili slične tehnologije neophodne za bezbednost, isporuku veb-sajta i osnovnu funkcionalnost.'),
-        p('Naša aktuelna Politika privatnosti ne navodi Google Analytics, Meta Pixel ili druge tehnologije za oglašivačko praćenje kao aktivne na veb-sajtu.'),
-        p('Ako uvedemo dodatne analitičke ili marketinške tehnologije, ažuriraćemo informacije o privatnosti i primeniti odgovarajuće mehanizme pristanka kada to zahtevaju primenljivi propisi.'),
-        p('Za tehnologije koje zahtevaju prethodni pristanak, pribavićemo taj pristanak pre njihovog aktiviranja.'),
+        p('Naš veb-sajt koristi samo skladištenje neophodno za bezbednost, isporuku veb-sajta i osnovnu funkcionalnost, osim ako pristanete na marketinške kolačiće.'),
+        { type: 'h3', text: 'Neophodno' },
+        p('Vaš izbor u vezi sa kolačićima čuva se u lokalnom skladištu vašeg pregledača (adl-cookie-consent), da vas ne bismo pitali na svakoj stranici. Čuva se 12 meseci, nakon čega vas ponovo pitamo.'),
+        { type: 'h3', text: 'Marketing (samo uz vaš pristanak)' },
+        p('Ako u obaveštenju o kolačićima kliknete „Prihvati”, učitava se Meta Pixel. On može postaviti kolačić _fbp na našem domenu (čuva se do 90 dana) i čitati ili postavljati kolačiće na domenima kompanije Meta, radi prepoznavanja vašeg pregledača i merenja naših oglasa.'),
+        p('Na stranici zahvalnosti za Business Brunch Meta Pixel beleži i da je prijava završena (događaj „Lead”), kako bismo mogli da prebrojimo prijave koje su došle iz naših oglasa.'),
+        p('Ako kliknete „Odbij” ili ne izaberete ništa, Meta Pixel se ne učitava.'),
+        { type: 'h3', text: 'Promena izbora' },
+        p('Svoj pristanak možete promeniti ili opozvati u svakom trenutku preko „Podešavanja kolačića” na dnu svake stranice. Opoziv pristanka ne utiče na obradu sprovedenu pre opoziva.'),
       ] },
       { id: 'sharing', toc: 'Deljenje podataka o ličnosti', title: 'Deljenje podataka o ličnosti', blocks: [
         { type: 'statement', text: 'Ne prodajemo podatke o ličnosti.' },
@@ -214,7 +231,7 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
         p('Otkrivanje ograničavamo na ono što je primereno relevantnoj svrsi i primenljivim zakonskim zahtevima.'),
       ] },
       { id: 'international-transfers', toc: 'Međunarodni prenos podataka', title: 'Međunarodni prenos podataka', blocks: [
-        p('ADL Nexus je osnovan u Srbiji i koristi međunarodne pružaoce tehnoloških usluga, uključujući Cloudflare i Google Workspace.'),
+        p('ADL Nexus je osnovan u Srbiji i koristi međunarodne pružaoce tehnoloških usluga, uključujući Cloudflare, Google Workspace i, ako prihvatite marketinške kolačiće, kompaniju Meta.'),
         p('Zbog toga se određeni podaci o ličnosti mogu obrađivati ili im se može pristupati van Srbije, uključujući jurisdikcije u kojima posluju ovi pružaoci ili njihovi ovlašćeni pružaoci usluga.'),
         p('Međunarodni prenos podleže primenljivim zahtevima zaštite podataka. Kada je to potrebno, prenos mora biti zasnovan na zakonski priznatom osnovu za prenos i praćen odgovarajućim merama zaštite.'),
         p(`Možete nas kontaktirati na ${privacyEmail} kako biste zatražili dodatne informacije o merama zaštite koje se odnose na obradu vaših podataka o ličnosti.`),
@@ -285,6 +302,7 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
           ['Gestionar, mantener y proteger nuestro sitio web', 'Interés legítimo en mantener un sitio web seguro y funcional.'],
           ['Cumplir los requisitos legales aplicables', 'Obligación legal.'],
           ['Formular, ejercer o defender reclamaciones', 'Interés legítimo, cuando proceda.'],
+          ['Medir y mejorar nuestra publicidad en Facebook e Instagram (píxel de Meta)', 'Su consentimiento, que puede retirar en cualquier momento mediante «Configuración de cookies», al pie de cada página.'],
         ] },
         p('Nuestros intereses legítimos incluyen responder a consultas, mantener relaciones profesionales, proteger nuestra infraestructura y desarrollar nuestra actividad de forma responsable.'),
         p('Cuando la legislación aplicable exija el consentimiento para un tratamiento, lo obtendremos antes de llevarlo a cabo.'),
@@ -293,6 +311,7 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
         { type: 'providers', items: [
           { name: 'Cloudflare', text: ['Nuestro sitio web utiliza Cloudflare para servicios de infraestructura, distribución de contenidos y seguridad.', 'Al prestar estos servicios, Cloudflare puede tratar información técnica, como direcciones IP, datos de las solicitudes y datos relacionados con la seguridad.'], link: { label: 'Política de privacidad de Cloudflare', href: cloudflarePolicy } },
           { name: 'Google Workspace', text: ['Utilizamos Google Workspace para gestionar el correo electrónico corporativo y las comunicaciones relacionadas.', 'Cuando envía un correo electrónico a ADL Nexus, su mensaje y los datos personales asociados pueden tratarse y almacenarse a través de Google Workspace.'], link: { label: 'Política de privacidad de Google', href: googlePolicy } },
+          { name: 'Píxel de Meta', text: ['Si acepta las cookies de marketing, nuestro sitio web carga el píxel de Meta, proporcionado por Meta Platforms Ireland Limited.', 'El píxel de Meta envía a Meta información como las páginas que visita, su dirección IP, datos del navegador y del dispositivo, y acciones como la inscripción en un evento. Meta puede vincular esta información a su cuenta de Facebook o Instagram y la utiliza para medir y mejorar nuestros anuncios; Meta también puede tratarla para sus propios fines, según se describe en su política de privacidad.', 'Sin su consentimiento, el píxel de Meta no se carga.'], link: { label: 'Política de privacidad de Meta', href: metaPolicy } },
         ] },
         p('Recurrimos a proveedores de servicios de conformidad con los requisitos de protección de datos aplicables.'),
       ] },
@@ -311,10 +330,15 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
         ] },
       ] },
       { id: 'cookies', toc: 'Cookies y tecnologías similares', title: 'Cookies y tecnologías similares', blocks: [
-        p('Nuestro sitio web puede utilizar cookies o tecnologías similares necesarias para la seguridad, el funcionamiento del sitio web y sus funciones esenciales.'),
-        p('Nuestra Política de privacidad actual no identifica Google Analytics, Meta Pixel ni otras tecnologías de seguimiento publicitario como activas en el sitio web.'),
-        p('Si incorporamos tecnologías adicionales de analítica o marketing, actualizaremos nuestra información de privacidad e implantaremos los mecanismos de consentimiento adecuados cuando lo exija la legislación aplicable.'),
-        p('En el caso de las tecnologías que requieran consentimiento previo, lo obtendremos antes de activarlas.'),
+        p('Nuestro sitio web solo utiliza el almacenamiento necesario para la seguridad, el funcionamiento del sitio web y sus funciones esenciales, salvo que acepte las cookies de marketing.'),
+        { type: 'h3', text: 'Necesarias' },
+        p('Su elección sobre las cookies se guarda en el almacenamiento local de su navegador (adl-cookie-consent) para no volver a preguntarle en cada página. Se conserva durante 12 meses; después le volveremos a preguntar.'),
+        { type: 'h3', text: 'Marketing (solo con su consentimiento)' },
+        p('Si hace clic en «Aceptar» en el aviso de cookies, se carga el píxel de Meta. Puede instalar la cookie _fbp en nuestro dominio (se conserva hasta 90 días) y leer o instalar cookies en los dominios de Meta, para reconocer su navegador y medir nuestros anuncios.'),
+        p('En la página de agradecimiento del Business Brunch, el píxel de Meta también registra que se ha completado una inscripción (evento «Lead»), para que podamos contar las inscripciones procedentes de nuestros anuncios.'),
+        p('Si hace clic en «Rechazar» o no elige ninguna opción, el píxel de Meta no se carga.'),
+        { type: 'h3', text: 'Cambiar su elección' },
+        p('Puede cambiar o retirar su consentimiento en cualquier momento mediante «Configuración de cookies», al pie de cada página. La retirada del consentimiento no afecta al tratamiento realizado antes de retirarlo.'),
       ] },
       { id: 'sharing', toc: 'Comunicación de datos personales', title: 'Comunicación de datos personales', blocks: [
         { type: 'statement', text: 'No vendemos datos personales.' },
@@ -323,7 +347,7 @@ export const privacyPolicyCopy: Record<SiteLocale, PrivacyPolicyCopy> = {
         p('Limitamos las comunicaciones a lo que resulte adecuado para la finalidad correspondiente y los requisitos legales aplicables.'),
       ] },
       { id: 'international-transfers', toc: 'Transferencias internacionales de datos', title: 'Transferencias internacionales de datos', blocks: [
-        p('ADL Nexus está establecida en Serbia y utiliza proveedores tecnológicos internacionales, como Cloudflare y Google Workspace.'),
+        p('ADL Nexus está establecida en Serbia y utiliza proveedores tecnológicos internacionales, como Cloudflare, Google Workspace y, si acepta las cookies de marketing, Meta.'),
         p('Por ello, determinados datos personales pueden tratarse o consultarse fuera de Serbia, incluso en jurisdicciones en las que operan estos proveedores o sus proveedores de servicios autorizados.'),
         p('Las transferencias internacionales están sujetas a los requisitos de protección de datos aplicables. Cuando sea necesario, deben basarse en un fundamento de transferencia legalmente reconocido y en garantías adecuadas.'),
         p(`Puede escribirnos a ${privacyEmail} para solicitar más información sobre las garantías aplicables al tratamiento de sus datos personales.`),

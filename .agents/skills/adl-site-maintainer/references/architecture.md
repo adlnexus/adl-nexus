@@ -62,6 +62,8 @@ Do not move the project to Tailwind, React, Vue, or another design system merely
 
 Keep scripts progressive and minimal. The header script coordinates native `<details>` menus. The contact helper builds a `mailto:` enquiry. Preserve useful content and navigation when JavaScript is unavailable.
 
+Marketing cookies are consent-gated. `MetaPixel.astro` (end of `<head>` on every page) defines `window.adlConsent` and loads the Meta Pixel only after the visitor clicks Accept in `CookieBanner.astro`; the choice is stored in `localStorage` (`adl-cookie-consent`) for 12 months, and any `[data-cookie-settings]` element (both footers) reopens the banner. Queue page-specific Meta events with `window.adlConsent.whenMarketingAllowed(() => fbq(...))`, never by calling `fbq` directly. The pixel ID and banner copy live in `src/data/cookie-consent.ts`. Any new tracking must go through this gate and be added to the privacy policy.
+
 ## Metadata
 
 Shared metadata lives in `BaseLayout.astro`. Astro’s `site` is `https://adlnexus.com` for canonical and social-image URLs. Public target/domain mapping still needs verification against the existing Cloudflare integration; see the release reference.

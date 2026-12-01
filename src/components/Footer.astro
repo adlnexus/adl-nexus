@@ -2,6 +2,7 @@
 import BrandLogo from './BrandLogo.astro';
 import { routeFor, uiCopy, type SiteLocale } from '../data/localization';
 import { contactEmails } from '../data/contact';
+import { cookieConsentCopy } from '../data/cookie-consent';
 
 interface Props { lang?: SiteLocale; variant?: 'default' | 'home' }
 const { lang = 'en', variant = 'default' } = Astro.props;
@@ -14,7 +15,7 @@ const href = (route: string) => routeFor(lang, route);
     <div><h2>{ui.footer.explore}</h2><a href={href('/services')}>{ui.nav.services}</a><a href={href('/solutions/pipedrive')}>Pipedrive</a><a href={href('/solutions/learnie')}>Learnie</a></div>
     <div><h2>{ui.footer.contact}</h2>{contactEmails.map((email) => <a href={`mailto:${email}`}>{email}</a>)}</div>
   </div>
-  <div class="footer-bottom container"><span class="footer-legal"><span>© {new Date().getFullYear()} ADL Nexus</span><span class="footer-divider" aria-hidden="true"></span><a href={href('/privacy-policy')}>{ui.footer.privacy}</a></span><span>{ui.footer.closing}</span></div>
+  <div class="footer-bottom container"><span class="footer-legal"><span>© {new Date().getFullYear()} ADL Nexus</span><span class="footer-divider" aria-hidden="true"></span><a href={href('/privacy-policy')}>{ui.footer.privacy}</a><span class="footer-divider" aria-hidden="true"></span><button type="button" class="footer-cookies" data-cookie-settings>{cookieConsentCopy[lang].settings}</button></span><span>{ui.footer.closing}</span></div>
 </footer>
 
 <style>
@@ -31,7 +32,8 @@ const href = (route: string) => routeFor(lang, route);
   .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
   .footer-divider { width: 1px; height: 1em; background: currentColor; }
   .footer .footer-legal a { color: inherit; font-size: inherit; }
-  .footer .footer-legal a:hover { color: var(--white); }
+  .footer .footer-legal a:hover, .footer-cookies:hover { color: var(--white); }
+  .footer-cookies { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
   .footer--home { padding: 2.75rem 0 1.5rem; border-top: 1px solid rgba(255,255,255,.1); background: #17191c; }
   .footer--home .footer-grid { grid-template-columns: 1.4fr .8fr 1.4fr; gap: 2rem; }
   .footer--home .footer-grid > div { min-width: 0; gap: .5rem; }

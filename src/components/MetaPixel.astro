@@ -1,0 +1,54 @@
+---
+// Consent-gated Meta Pixel. Rendered at the end of <head> on every page by BaseLayout.
+// Nothing is loaded from Meta until the visitor clicks "Accept" in the cookie banner (CookieBanner.astro).
+// Pages can queue marketing events with window.adlConsent.whenMarketingAllowed(() => fbq(...)).
+import { metaPixelId, consentStorageKey } from '../data/cookie-consent';
+---
+<script is:inline define:vars={{ pixelId: metaPixelId, storageKey: consentStorageKey }}>
+  const maxAge = 365 * 24 * 60 * 60 * 1000;
+  const queue = [];
+  let loaded = false;
+  // Never inside a frame (Pipedrive first opens the thank-you page inside its form frame)
+  // or on a page that is about to send the visitor elsewhere.
+  const allowed = () => window.top === window.self && !document.documentElement.hasAttribute('data-redirecting');
+  const read = () => {
+    try {
+      const [value, time] = (localStorage.getItem(storageKey) || '').split(':');
+      return (value === 'granted' || value === 'denied') && Date.now() - Number(time) < maxAge ? value : null;
+    } catch { return null; }
+  };
+  let choice = read();
+  const flush = () => { if (loaded && choice === 'granted') queue.splice(0).forEach((run) => run()); };
+  const loadPixel = () => {
+    if (loaded || !allowed()) return;
+    loaded = true;
+    /* Meta Pixel base code */
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', pixelId);
+    fbq('track', 'PageView');
+    flush();
+  };
+  window.adlConsent = {
+    choice: () => choice,
+    set(value) {
+      choice = value;
+      try { localStorage.setItem(storageKey, `${value}:${Date.now()}`); } catch {}
+      if (value === 'granted') {
+        if (loaded) { window.fbq('consent', 'grant'); flush(); } else loadPixel();
+      } else if (loaded) {
+        window.fbq('consent', 'revoke');
+        const domain = location.hostname.split('.').slice(-2).join('.');
+        for (const name of ['_fbp', '_fbc']) for (const scope of ['', `; domain=.${domain}`]) document.cookie = `${name}=; Max-Age=0; path=/${scope}`;
+      }
+    },
+    whenMarketingAllowed(run) { queue.push(run); flush(); },
+  };
+  if (choice === 'granted') loadPixel();
+</script>
